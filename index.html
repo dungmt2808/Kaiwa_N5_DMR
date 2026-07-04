@@ -17,7 +17,13 @@
 <body>
     <div id="root"></div>
     <script type="text/babel">
-        const { useState, useEffect, useCallback } = React;
+        const { useState, useEffect, useCallback, useRef } = React;
+
+        // Web Speech API cho nhận diện giọng nói (chỉ Chrome/Edge có; Firefox/Safari/iOS thường không).
+        const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+        // MediaRecorder cho ghi âm (hầu hết trình duyệt hiện đại đều có).
+        const CAN_RECORD = typeof window.MediaRecorder !== 'undefined'
+          && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
 
         // ─── CÁCH THÊM CÂU HỎI MỚI ──────────────────────────────────────────────
         // Format: { id: "SEC_N", ch: số_chương, sec: "SEC", ja: "câu tiếng Nhật", vi: "nghĩa tiếng Việt" }
@@ -28,7 +34,7 @@
 // ===== CHƯƠNG 1 =====
           // --- 1A ---
           { id: "1A_1", ch: 1, sec: "1A", ja: "～さんは{銀行員|ぎんこういん}ですか。", vi: "Bạn ～ có phải là nhân viên ngân hàng không?" },
-          { id: "1A_2", ch: 1, sec: "1A", ja: "すみません、お{名前|なまえ}は？～さんは{何歳|なんさい}/おいくつですか。", vi: "Xin lỗi, tên bạn là gì? Bạn ～ mấy tuổi/bao nhiêu tuổi vậy?" },
+          { id: "1A_2", ch: 1, sec: "1A", ja: "すみません、お{名前|なまえ}は？～さんは{何歳|なんさい}／{おいくつ|おいくつ}ですか。", vi: "Xin lỗi, tên bạn là gì? Bạn ～ mấy tuổi/bao nhiêu tuổi vậy?" },
           { id: "1A_3", ch: 1, sec: "1A", ja: "{私|わたし}は{中国人|ちゅうごくじん}です。～さんも{中国人|ちゅうごくじん}ですか。", vi: "Tôi là người Trung Quốc. Bạn ～ cũng là người Trung Quốc phải không?" },
           { id: "1A_4", ch: 1, sec: "1A", ja: "これは{日本料理|にほんりょうり}ですか。", vi: "Đây có phải là món ăn Nhật Bản không? (Gợi ý: はい・それ)" },
           { id: "1A_5", ch: 1, sec: "1A", ja: "あれはタイ{料理|りょうり}ですか。", vi: "Kia có phải là món ăn Thái Lan không? (Gợi ý: いいえ、あれ・ベトナム料理)" },
@@ -141,7 +147,7 @@
           // ===== CHƯƠNG 4 =====
           // --- 4A ---
           { id: "4A_1", ch: 4, sec: "4A", ja: "{誕生日|たんじょうび}はいつ？", vi: "Sinh nhật của bạn là khi nào?" },
-          { id: "4A_2", ch: 4, sec: "4A", ja: "{今日|きょう}は{休|やす}mi？", vi: "Hôm nay bạn nghỉ à?" },
+          { id: "4A_2", ch: 4, sec: "4A", ja: "{今日|きょう}は{休|やす}み？", vi: "Hôm nay bạn nghỉ à?" },
           { id: "4A_3", ch: 4, sec: "4A", ja: "{明後日|あさって}は{何曜日|なんようび}？", vi: "Ngày mốt là thứ mấy?" },
           { id: "4A_4", ch: 4, sec: "4A", ja: "あの{人|ひと}はだれ？", vi: "Người kia là ai? (Gợi ý: アンさん)" },
           { id: "4A_5", ch: 4, sec: "4A", ja: "{今晩|こんばん}は{暇|ひま}？", vi: "Tối nay bạn rảnh không?" },
@@ -190,7 +196,7 @@
 
           // --- 5C ---
           { id: "5C_1", ch: 5, sec: "5C", ja: "{私|わたし}の{家|いえ}には{犬|いぬ}がいます。～さんの{家|いえ}にも{犬|いぬ}がいますか。", vi: "Nhà tôi có nuôi chó. Nhà bạn ～ cũng có nuôi chó chứ?" },
-          { id: "5C_2", ch: 5, sec: "5C", ja: "{私|わたし}の{家|いえ}には{大|おお}きiソファーがあります。～さんの{家|いえ}にもソファーがありますか。", vi: "Nhà tôi có ghế sofa lớn. Nhà bạn ～ cũng có ghế sofa chứ?" },
+          { id: "5C_2", ch: 5, sec: "5C", ja: "{私|わたし}の{家|いえ}には{大|おお}きいソファーがあります。～さんの{家|いえ}にもソファーがありますか。", vi: "Nhà tôi có ghế sofa lớn. Nhà bạn ～ cũng có ghế sofa chứ?" },
           { id: "5C_3", ch: 5, sec: "5C", ja: "{日本|にほん}には、{電車|でんしゃ}がたくさんあります。ベトナムにも{電車|でんしゃ}がありますか。", vi: "Ở Nhật Bản có rất nhiều tàu điện. Ở Việt Nam cũng có tàu điện chứ?" },
           { id: "5C_4", ch: 5, sec: "5C", ja: "このクラスには{学生|がくせい}が{何人|なんにん}いますか。", vi: "Trong lớp học này có bao nhiêu học viên?" },
           { id: "5C_5", ch: 5, sec: "5C", ja: "{家族|かぞく}が{何人|なんにん}いますか。", vi: "Gia đình bạn có bao nhiêu người?" },
@@ -241,33 +247,33 @@
           // --- 7A ---
           { id: "7A_1", ch: 7, sec: "7A", ja: "{今年|ことし}、どこか{旅行|りょこう}しましたか。", vi: "Năm nay bạn có đi du lịch đâu đó không?" },
           { id: "7A_2", ch: 7, sec: "7A", ja: "{今年|ことし}、{誰|だれ}かと{旅行|りょこう}しますか。", vi: "Năm nay bạn có đi du lịch cùng ai không?" },
-          { id: "7A_3", ch: 7, sec: "7A", ja: "{今朝|けさ}、{何|なに}か{食べ|た}ましたか。", vi: "Sáng nay bạn có ăn gì không?" },
+          { id: "7A_3", ch: 7, sec: "7A", ja: "{今朝|けさ}、{何|なに}か{食|た}べましたか。", vi: "Sáng nay bạn có ăn gì không?" },
           { id: "7A_4", ch: 7, sec: "7A", ja: "{毎週|まいしゅう}、{何|なに}か{勉強|べんきょう}しますか。", vi: "Mỗi tuần bạn có học gì không?" },
-          { id: "7A_5", ch: 7, sec: "7A", ja: "{先週|せんしゅう}、{何|なに}か{買い|か}ましたか。", vi: "Tuần trước bạn có mua gì không?" },
+          { id: "7A_5", ch: 7, sec: "7A", ja: "{先週|せんしゅう}、{何|なに}か{買|か}いましたか。", vi: "Tuần trước bạn có mua gì không?" },
           { id: "7A_6", ch: 7, sec: "7A", ja: "{明日|あした}の{朝|あさ}、{何|なに}かをしますか。", vi: "Sáng mai bạn có làm gì không?" },
-          { id: "7A_7", ch: 7, sec: "7A", ja: "{今週|こんしゅう}の{週末|しゅうまつ}はどこか{行き|い}ますか。", vi: "Cuối tuần này bạn có đi đâu không?" },
-          { id: "7A_8", ch: 7, sec: "7A", ja: "{昨日|きのう}の{夜|よる}、{何|なに}を{食べ|た}ましたか。", vi: "Tối qua bạn đã ăn gì? (Gợi ý: Trả lời dùng 何も)" },
-          { id: "7A_9", ch: 7, sec: "7A", ja: "{先週|せんしゅう}の{週末|しゅうまつ}、どこか{行き|い}ましたか。", vi: "Cuối tuần trước bạn có đi đâu không? (Gợi ý: Trả lời dùng どこも)" },
+          { id: "7A_7", ch: 7, sec: "7A", ja: "{今週|こんしゅう}の{週末|しゅうまつ}はどこか{行|い}きますか。", vi: "Cuối tuần này bạn có đi đâu không?" },
+          { id: "7A_8", ch: 7, sec: "7A", ja: "{昨日|きのう}の{夜|よる}、{何|なに}を{食|た}べましたか。", vi: "Tối qua bạn đã ăn gì? (Gợi ý: Trả lời dùng 何も)" },
+          { id: "7A_9", ch: 7, sec: "7A", ja: "{先週|せんしゅう}の{週末|しゅうまつ}、どこか{行|い}きましたか。", vi: "Cuối tuần trước bạn có đi đâu không? (Gợi ý: Trả lời dùng どこも)" },
           { id: "7A_10", ch: 7, sec: "7A", ja: "{最近|さいきん}、{誰|だれ}かと{旅行|りょこう}しましたか。", vi: "Gần đây bạn có đi du lịch với ai không? (Gợi ý: Trả lời dùng だれとも)" },
 
           // --- 7B ---
           { id: "7B_1", ch: 7, sec: "7B", ja: "～さんは、{映画|えいが}をよく{見|み}ますか。{一|いっ}か{月|げつ}にどのくらい{見|み}ますか。", vi: "Bạn có hay xem phim không? Một tháng xem khoảng bao nhiêu lần?" },
-          { id: "7B_2", ch: 7, sec: "7B", ja: "～さんは、お{酒|さけ}をよく{飲み|の}ますか。{一週間|いっしゅうかん}にどのくらい{飲み|の}ますか。", vi: "Bạn có hay uống rượu không? Một tuần uống khoảng bao nhiêu?" },
-          { id: "7B_3", ch: 7, sec: "7B", ja: "～さんは、レストランによく{行き|い}ますか。{一|いっ}か{月|げつ}にどのくらい{行き|い}ますか。", vi: "Bạn có hay đi nhà hàng không? Một tháng đi khoảng bao nhiêu lần?" },
-          { id: "7B_4", ch: 7, sec: "7B", ja: "{一日|いちにち}に{何時間|なんじかん}くらい{勉強|べんきょう}しますか／{何時間|なんじかん}くらい{働き|はたら}ますか。", vi: "Một ngày bạn học khoảng mấy tiếng / làm việc khoảng mấy tiếng?" },
+          { id: "7B_2", ch: 7, sec: "7B", ja: "～さんは、お{酒|さけ}をよく{飲|の}みますか。{一週間|いっしゅうかん}にどのくらい{飲|の}みますか。", vi: "Bạn có hay uống rượu không? Một tuần uống khoảng bao nhiêu?" },
+          { id: "7B_3", ch: 7, sec: "7B", ja: "～さんは、レストランによく{行|い}きますか。{一|いっ}か{月|げつ}にどのくらい{行|い}きますか。", vi: "Bạn có hay đi nhà hàng không? Một tháng đi khoảng bao nhiêu lần?" },
+          { id: "7B_4", ch: 7, sec: "7B", ja: "{一日|いちにち}に{何時間|なんじかん}くらい{勉強|べんきょう}しますか／{何時間|なんじかん}くらい{働|はたら}きますか。", vi: "Một ngày bạn học khoảng mấy tiếng / làm việc khoảng mấy tiếng?" },
           { id: "7B_5", ch: 7, sec: "7B", ja: "{一年|いちねん}に{何回|なんかい}くらい{旅行|りょこう}しますか。", vi: "Một năm bạn đi du lịch khoảng mấy lần?" },
-          { id: "7B_6", ch: 7, sec: "7B", ja: "{一年|いちねん}に{何冊|なんさつ}くらい{本|ほん}を{読み|よ}ますか。", vi: "Một năm bạn đọc khoảng bao nhiêu cuốn sách?" },
-          { id: "7B_7", ch: 7, sec: "7B", ja: "～さんは、ビールが{好き|す}ですか。{一日|いちにち}に{何杯|なんばい}ぐらい{飲み|の}ますか。", vi: "Bạn có thích bia không? Một ngày uống khoảng mấy cốc?" },
+          { id: "7B_6", ch: 7, sec: "7B", ja: "{一年|いちねん}に{何冊|なんさつ}くらい{本|ほん}を{読|よ}みますか。", vi: "Một năm bạn đọc khoảng bao nhiêu cuốn sách?" },
+          { id: "7B_7", ch: 7, sec: "7B", ja: "～さんは、ビールが{好|す}きですか。{一日|いちにち}に{何杯|なんばい}ぐらい{飲|の}みますか。", vi: "Bạn có thích bia không? Một ngày uống khoảng mấy cốc?" },
           { id: "7B_8", ch: 7, sec: "7B", ja: "{一週間|いっしゅうかん}にどのくらい{買い物|かいもの}しますか。", vi: "Một tuần bạn đi mua sắm khoảng bao nhiêu lần?" },
-          { id: "7B_9", ch: 7, sec: "7B", ja: "フォーをよく{食べ|た}ますか。{一週間|いっしゅうかん}にどのくらい{食べ|た}ますか。", vi: "Bạn có hay ăn phở không? Một tuần ăn khoảng mấy lần?" },
+          { id: "7B_9", ch: 7, sec: "7B", ja: "フォーをよく{食|た}べますか。{一週間|いっしゅうかん}にどのくらい{食|た}べますか。", vi: "Bạn có hay ăn phở không? Một tuần ăn khoảng mấy lần?" },
           { id: "7B_10", ch: 7, sec: "7B", ja: "テレビをよく{見|み}ますか。{一日|いちにち}にどのくらい{見|み}ますか。", vi: "Bạn có hay xem TV không? Một ngày xem khoảng bao lâu?" },
 
           // --- 7C ---
           { id: "7C_1", ch: 7, sec: "7C", ja: "{週末|しゅうまつ}、{一緒|いっしょ}に{映画|えいが}を{見|み}ませんか。", vi: "Cuối tuần này cùng đi xem phim nhé? (Gợi ý: Trả lời dùng ましょう)" },
-          { id: "7C_2", ch: 7, sec: "7C", ja: "{週末|しゅうまつ}、{有名|ゆうめい}なレストランに{行き|い}ませんか。", vi: "Cuối tuần này đi nhà hàng nổi tiếng không?" },
-          { id: "7C_3", ch: 7, sec: "7C", ja: "{週末|しゅうまつ}、デパートに{行き|い}ませんか。", vi: "Cuối tuần này đi bách hóa không? (Gợi ý: Trả lời dùng すみません)" },
-          { id: "7C_4", ch: 7, sec: "7C", ja: "{来週|らいしゅう}、{一緒|いっしょ}にカフェに{行き|い}ませんか。", vi: "Tuần sau cùng đi cà phê nhé? (Gợi ý: Trả lời dùng ましょう)" },
-          { id: "7C_5", ch: 7, sec: "7C", ja: "{来週|らいしゅう}、{図書館|としょかん}に{行き|い}ませんか。", vi: "Tuần sau đi thư viện không? (Gợi ý: Trả lời dùng すみません)" },
+          { id: "7C_2", ch: 7, sec: "7C", ja: "{週末|しゅうまつ}、{有名|ゆうめい}なレストランに{行|い}きませんか。", vi: "Cuối tuần này đi nhà hàng nổi tiếng không?" },
+          { id: "7C_3", ch: 7, sec: "7C", ja: "{週末|しゅうまつ}、デパートに{行|い}きませんか。", vi: "Cuối tuần này đi bách hóa không? (Gợi ý: Trả lời dùng すみません)" },
+          { id: "7C_4", ch: 7, sec: "7C", ja: "{来週|らいしゅう}、{一緒|いっしょ}にカフェに{行|い}きませんか。", vi: "Tuần sau cùng đi cà phê nhé? (Gợi ý: Trả lời dùng ましょう)" },
+          { id: "7C_5", ch: 7, sec: "7C", ja: "{来週|らいしゅう}、{図書館|としょかん}に{行|い}きませんか。", vi: "Tuần sau đi thư viện không? (Gợi ý: Trả lời dùng すみません)" },
           { id: "7C_6", ch: 7, sec: "7C", ja: "{今|いま}、{何|なに}が{一番|いちばん}{欲|ほ}しいですか。", vi: "Bây giờ bạn muốn cái gì nhất?" },
           { id: "7C_7", ch: 7, sec: "7C", ja: "{去年|きょねん}の{誕生日|たんじょうび}、{何|なに}が{欲|ほ}しかったですか。", vi: "Sinh nhật năm ngoái bạn đã muốn cái gì nhất?" },
           { id: "7C_8", ch: 7, sec: "7C", ja: "{今年|ことし}／{来年|らいねん}の{誕生日|たんじょうび}、{何|なに}が{欲|ほ}しいですか。", vi: "Sinh nhật năm nay/sang năm bạn muốn cái gì?" },
@@ -276,13 +282,13 @@
 
           // --- 7D ---
           { id: "7D_1", ch: 7, sec: "7D", ja: "{今週|こんしゅう}の{週末|しゅうまつ}、{何|なに}かしたいですか。", vi: "Cuối tuần tuần này bạn có muốn làm gì không?" },
-          { id: "7D_2", ch: 7, sec: "7D", ja: "{今週|こんしゅう}の{週末|しゅうまつ}、{映画|えいが}を{見|み}に{行き|い}たいですか。", vi: "Cuối tuần tuần này bạn có muốn đi xem phim không?" },
-          { id: "7D_3", ch: 7, sec: "7D", ja: "{来年|らいねん}の{春|はる}、{日本|にほん}に{行き|い}たいですか。", vi: "Mùa xuân năm sau bạn có muốn đi Nhật không? (Gợi ý: Nếu はい -> 日本で何をしたいですか / Nếu いいえ -> どこか、旅行に行きたいですか)" },
-          { id: "7D_4", ch: 7, sec: "7D", ja: "{毎日|まいにち}{恋人|こいびと}に{会い|あ}たいですか。", vi: "Bạn có muốn gặp người yêu mỗi ngày không? (Gợi ý: Nếu いいえ -> 1週間に何回 会いたいですか)" },
-          { id: "7D_5", ch: 7, sec: "7D", ja: "{来週|らいしゅう}、{有名|ゆうめい}なレストランへ{食事|しょくじ}に{行き|い}ませんか。", vi: "Tuần sau đi ăn ở nhà hàng nổi tiếng không?" },
-          { id: "7D_6", ch: 7, sec: "7D", ja: "どこかへ{留学|りゅうがく}に{行き|い}たいですか。", vi: "Bạn có muốn đi du học ở đâu đó không?" },
-          { id: "7D_7", ch: 7, sec: "7D", ja: "{明日|あした}、{何|なに}か{食べ|た}たいですか。", vi: "Ngày mai bạn có muốn ăn gì không?" },
-          { id: "7D_8", ch: 7, sec: "7D", ja: "{週末|しゅうまつ}、{誰|だれ}かとビールを{飲み|の}たいですか。", vi: "Cuối tuần bạn có muốn uống bia cùng ai không?" },
+          { id: "7D_2", ch: 7, sec: "7D", ja: "{今週|こんしゅう}の{週末|しゅうまつ}、{映画|えいが}を{見|み}に{行|い}きたいですか。", vi: "Cuối tuần tuần này bạn có muốn đi xem phim không?" },
+          { id: "7D_3", ch: 7, sec: "7D", ja: "{来年|らいねん}の{春|はる}、{日本|にほん}に{行|い}きたいですか。", vi: "Mùa xuân năm sau bạn có muốn đi Nhật không? (Gợi ý: Nếu はい -> 日本で何をしたいですか / Nếu いいえ -> どこか、旅行に行きたいですか)" },
+          { id: "7D_4", ch: 7, sec: "7D", ja: "{毎日|まいにち}{恋人|こいびと}に{会|あ}いたいですか。", vi: "Bạn có muốn gặp người yêu mỗi ngày không? (Gợi ý: Nếu いいえ -> 1週間に何回 会いたいですか)" },
+          { id: "7D_5", ch: 7, sec: "7D", ja: "{来週|らいしゅう}、{有名|ゆうめい}なレストランへ{食事|しょくじ}に{行|い}きませんか。", vi: "Tuần sau đi ăn ở nhà hàng nổi tiếng không?" },
+          { id: "7D_6", ch: 7, sec: "7D", ja: "どこかへ{留学|りゅうがく}に{行|い}きたいですか。", vi: "Bạn có muốn đi du học ở đâu đó không?" },
+          { id: "7D_7", ch: 7, sec: "7D", ja: "{明日|あした}、{何|なに}か{食|た}べたいですか。", vi: "Ngày mai bạn có muốn ăn gì không?" },
+          { id: "7D_8", ch: 7, sec: "7D", ja: "{週末|しゅうまつ}、{誰|だれ}かとビールを{飲|の}みたいですか。", vi: "Cuối tuần bạn có muốn uống bia cùng ai không?" },
           { id: "7D_9", ch: 7, sec: "7D", ja: "「{電気自動車|でんきじどうしゃ}」：この{漢字|かんじ}の{読み方|よみかた}は{何|なん}ですか。", vi: "\"電気自動車\": Cách đọc của chữ Kanji này là gì?" },
           { id: "7D_10", ch: 7, sec: "7D", ja: "カメラの{使い方|つかいかた}が{分|わ}かりますか。", vi: "Bạn có biết cách sử dụng máy ảnh không?" },
 
@@ -291,10 +297,10 @@
           { id: "8A_1", ch: 8, sec: "8A", ja: "{英語|えいご}の{本|ほん}が{読|よ}めますか。", vi: "Bạn có thể đọc sách tiếng Anh không?" },
           { id: "8A_2", ch: 8, sec: "8A", ja: "ピアノが{弾|ひ}けますか。", vi: "Bạn có biết chơi đàn piano không?" },
           { id: "8A_3", ch: 8, sec: "8A", ja: "{昨日|きのう}、よく{寝|ね}られましたか。", vi: "Hôm qua bạn có ngủ ngon không?" },
-          { id: "8A_4", ch: 8, sec: "8A", ja: "{子供|こども}のころ、{誕生日|たんじょうび}のケーキを{一人|ひとり}で{食べ|た}られましたか。", vi: "Hồi nhỏ bạn có thể một mình ăn hết cái bánh sinh nhật không?" },
-          { id: "8A_5", ch: 8, sec: "8A", ja: "{毎日|まいにち}{何|nan/なん}で{学校|がっこう}／{会社|かいしゃ}に{行き|い}ますか。", vi: "Hàng ngày bạn đi học/đi làm bằng gì?" },
+          { id: "8A_4", ch: 8, sec: "8A", ja: "{子供|こども}のころ、{誕生日|たんじょうび}のケーキを{一人|ひとり}で{食|た}べられましたか。", vi: "Hồi nhỏ bạn có thể một mình ăn hết cái bánh sinh nhật không?" },
+          { id: "8A_5", ch: 8, sec: "8A", ja: "{毎日|まいにち}{何|なん}で{学校|がっこう}／{会社|かいしゃ}に{行|い}きますか。", vi: "Hàng ngày bạn đi học/đi làm bằng gì?" },
           { id: "8A_6", ch: 8, sec: "8A", ja: "{毎日|まいにち}、{何|なん}で{映画|えいが}を{見|み}ますか。", vi: "Hàng ngày bạn xem phim bằng gì?" },
-          { id: "8A_7", ch: 8, sec: "8A", ja: "{家|いえ}からスーパーまで{何|なん}で{行き|い}ますか。", vi: "Từ nhà đến siêu thị bạn đi bằng gì?" },
+          { id: "8A_7", ch: 8, sec: "8A", ja: "{家|いえ}からスーパーまで{何|なん}で{行|い}きますか。", vi: "Từ nhà đến siêu thị bạn đi bằng gì?" },
           { id: "8A_8", ch: 8, sec: "8A", ja: "{家|いえ}から{会社|かいしゃ}／{学校|がっこう}までどのくらいで{行|い}けますか。", vi: "Từ nhà đến công ty/trường học đi mất bao lâu?" },
           { id: "8A_9", ch: 8, sec: "8A", ja: "{日本|にほん}からベトナムまで、{飛行機|ひこうき}でどのくらいかかりますか。", vi: "Từ Nhật Bản đến Việt Nam đi máy bay mất bao lâu?" },
           { id: "8A_10", ch: 8, sec: "8A", ja: "{日本|にほん}からベトナムまで、{飛行機|ひこうき}でいくらくらいですか。", vi: "Từ Nhật Bản đến Việt Nam đi máy bay hết khoảng bao nhiêu tiền?" },
@@ -303,32 +309,32 @@
           { id: "8B_1", ch: 8, sec: "8B", ja: "～さんは{歌|うた}が{上手|じょうず}ですか。", vi: "Bạn hát có hay không?" },
           { id: "8B_2", ch: 8, sec: "8B", ja: "～さんは{数学|すうがく}が{上手|じょうず}ですか。", vi: "Bạn có giỏi toán không?" },
           { id: "8B_3", ch: 8, sec: "8B", ja: "～さんは{水泳|すいえい}が{上手|じょうず}ですか。", vi: "Bạn có bơi giỏi không?" },
-          { id: "8B_4", ch: 8, sec: "8B", ja: "～さんは、{何色|なにいろ}の{服|ふく}が{好き|す}ですか。", vi: "Bạn thích quần áo màu gì?" },
-          { id: "8B_5", ch: 8, sec: "8B", ja: "～さんは、{何色|なにいろ}のスマホが{好き|す}ですか。", vi: "Bạn thích điện thoại màu gì?" },
+          { id: "8B_4", ch: 8, sec: "8B", ja: "～さんは、{何色|なにいろ}の{服|ふく}が{好|す}きですか。", vi: "Bạn thích quần áo màu gì?" },
+          { id: "8B_5", ch: 8, sec: "8B", ja: "～さんは、{何色|なにいろ}のスマホが{好|す}きですか。", vi: "Bạn thích điện thoại màu gì?" },
           { id: "8B_6", ch: 8, sec: "8B", ja: "{家族|かぞく}で{誰|だれ}が{一番|いちばん}{料理|りょうり}が{上手|じょうず}ですか。", vi: "Trong gia đình ai là người nấu ăn giỏi nhất?" },
-          { id: "8B_7", ch: 8, sec: "8B", ja: "{犬|いぬ}と{猫|ねこ}が{好き|す}ですか。", vi: "Bạn thích chó và mèo chứ?" },
-          { id: "8B_8", ch: 8, sec: "8B", ja: "{何|なに}加{苦手|にがて}ですか。", vi: "Bạn kém/dở về cái gì?" },
-          { id: "8B_9", ch: 8, sec: "8B", ja: "{何|なに}が{嫌い|きら}ですか。", vi: "Bạn ghét cái gì?" },
+          { id: "8B_7", ch: 8, sec: "8B", ja: "{犬|いぬ}と{猫|ねこ}が{好|す}きですか。", vi: "Bạn thích chó và mèo chứ?" },
+          { id: "8B_8", ch: 8, sec: "8B", ja: "{何|なに}が{苦手|にがて}ですか。", vi: "Bạn kém/dở về cái gì?" },
+          { id: "8B_9", ch: 8, sec: "8B", ja: "{何|なに}が{嫌|きら}いですか。", vi: "Bạn ghét cái gì?" },
           { id: "8B_10", ch: 8, sec: "8B", ja: "どうして{日本語|にほんご}を{勉強|べんきょう}しましたか。", vi: "Tại sao bạn lại học tiếng Nhật?" },
 
           // --- 8C ---
           { id: "8C_1", ch: 8, sec: "8C", ja: "～さんのお{父|とう}さんは{背|せ}が{高|たか}いですか。", vi: "Bố của bạn có cao không?" },
           { id: "8C_2", ch: 8, sec: "8C", ja: "～さんのお{母|かあ}さんは{髪|かみ}が{長|なが}いですか。", vi: "Mẹ của bạn có tóc dài không?" },
-          { id: "8C_3", ch: 8, sec: "8C", ja: "ベトナムは{景色|けしき}が{多い|おお}ですか。", vi: "Việt Nam có nhiều cảnh đẹp không?" },
-          { id: "8C_4", ch: 8, sec: "8C", ja: "ベトナムは{外国人|がいこくじん}が{多い|おお}ですか。", vi: "Việt Nam có nhiều người nước ngoài không?" },
+          { id: "8C_3", ch: 8, sec: "8C", ja: "ベトナムは{景色|けしき}が{多|おお}いですか。", vi: "Việt Nam có nhiều cảnh đẹp không?" },
+          { id: "8C_4", ch: 8, sec: "8C", ja: "ベトナムは{外国人|がいこくじん}が{多|おお}いですか。", vi: "Việt Nam có nhiều người nước ngoài không?" },
           { id: "8C_5", ch: 8, sec: "8C", ja: "{家族|かぞく}で{誰|だれ}が{一番|いちばん}{頭|あたま}がいいですか。", vi: "Trong gia đình ai là người thông minh nhất?" },
           { id: "8C_6", ch: 8, sec: "8C", ja: "ベトナム{料理|りょうり}で{何|なに}が{一番|いちばん}{有名|ゆうめい}ですか。", vi: "Trong các món ăn Việt Nam, món nào nổi tiếng nhất?" },
-          { id: "8C_7", ch: 8, sec: "8C", ja: "ベトナム{料理|りょうり}で{何|なに}が{一番|いちばん}{好き|す}ですか。", vi: "Trong các món ăn Việt Nam, bạn thích món nào nhất?" },
+          { id: "8C_7", ch: 8, sec: "8C", ja: "ベトナム{料理|りょうり}で{何|なに}が{一番|いちばん}{好|す}きですか。", vi: "Trong các món ăn Việt Nam, bạn thích món nào nhất?" },
           { id: "8C_8", ch: 8, sec: "8C", ja: "{日本料理|にほんりょうり}で{何|なに}が{一番|いちばん}{有名|ゆうめい}ですか。", vi: "Trong các món ăn Nhật Bản, món nào nổi tiếng nhất?" },
-          { id: "8C_9", ch: 8, sec: "8C", ja: "ベトナムで{何月|なんがつ}が{一番|いちばん}{暑|あつ}i/{暑|あつ}いですか。", vi: "Ở Việt Nam tháng mấy là nóng nhất?" },
-          { id: "8C_10", ch: 8, sec: "8C", ja: "ベトナムで{何月|なんがつ}が{一番|いちばん}{寒い|さむ}ですか。", vi: "Ở Việt Nam tháng mấy là lạnh nhất?" },
+          { id: "8C_9", ch: 8, sec: "8C", ja: "ベトナムで{何月|なんがつ}が{一番|いちばん}{暑|あつ}いですか。", vi: "Ở Việt Nam tháng mấy là nóng nhất?" },
+          { id: "8C_10", ch: 8, sec: "8C", ja: "ベトナムで{何月|なんがつ}が{一番|いちばん}{寒|さむ}いですか。", vi: "Ở Việt Nam tháng mấy là lạnh nhất?" },
 
           // ===== CHƯƠNG 9 =====
           // --- 9A ---
           { id: "9A_1", ch: 9, sec: "9A", ja: "～さんは{明日|あした}、{仕事|しごと}／{学校|がっこう}に{行|い}く？{何時|なんじ}に{行|い}く？", vi: "Ngày mai bạn có đi làm/đi học không? Đi lúc mấy giờ?" },
           { id: "9A_2", ch: 9, sec: "9A", ja: "～さんはスーパーに{行|い}く？よく{何|なに}を{買|か}う？", vi: "Bạn có đi siêu thị không? Thường mua cái gì?" },
           { id: "9A_3", ch: 9, sec: "9A", ja: "～さんはよく{映画|えいが}を{見|み}る？", vi: "Bạn có hay xem phim không?" },
-          { id: "9A_4", ch: 9, sec: "9A", ja: "{今年|ことし}／{来年|らいねん}のお{正月|しょうがつ}は、{国|くに}／ふるさとに{帰|かえ}る？", vi: "Tết năm nay/năm sau bạn có về nước/quê hương không?" },
+          { id: "9A_4", ch: 9, sec: "9A", ja: "{今年|ことし}／{来年|らいねん}のお{正月|しょうがつ}は、{国|くに}／{ふるさと|ふるさと}に{帰|かえ}る？", vi: "Tết năm nay/năm sau bạn có về nước/quê hương không?" },
           { id: "9A_5", ch: 9, sec: "9A", ja: "{車|くるま}の{運転|うんてん}ができますか。", vi: "Bạn có thể lái xe ô tô không?" },
           { id: "9A_6", ch: 9, sec: "9A", ja: "{海|うみ}で{泳|およ}ぐことができますか。", vi: "Bạn có thể bơi ở biển không?" },
           { id: "9A_7", ch: 9, sec: "9A", ja: "{日本語|にほんご}で{話|はな}すことができますか。", vi: "Bạn có thể nói chuyện bằng tiếng Nhật không?" },
@@ -418,7 +424,7 @@
           { id: "12A_4", ch: 12, sec: "12A", ja: "{寝|ね}る{前|まえ}に、{何|なに}をしますか。", vi: "Trước khi đi ngủ bạn làm gì? (Gợi ý: Trả lời dùng ~Vて〜Vて)" },
           { id: "12A_5", ch: 12, sec: "12A", ja: "～さんは、{日本|にほん}へ{旅行|りょこう}に{行|い}きたいですか。{日本|にほん}に{着|つ}いて、{何|なに}がしたいですか。", vi: "Bạn có muốn đi du lịch Nhật Bản không? Đến Nhật rồi bạn muốn làm gì đầu tiên?" },
           { id: "12A_6", ch: 12, sec: "12A", ja: "{泳|およ}いだから{何|なに}をしないといけませんか。", vi: "Vì vừa đi bơi xong nên phải làm gì tiếp theo?" },
-          { id: "12A_7", ch: 12, sec: "12A", ja: "{手|て}を{洗|あら}てからご{飯|はん}を{食|た}べないといけませんか。", vi: "Có phải rửa tay xong mới được ăn cơm không?" },
+          { id: "12A_7", ch: 12, sec: "12A", ja: "{手|て}を{洗|あら}ってからご{飯|はん}を{食|た}べないといけませんか。", vi: "Có phải rửa tay xong mới được ăn cơm không?" },
           { id: "12A_8", ch: 12, sec: "12A", ja: "レストランを{予約|よやく}してから{行|い}きたいですか。", vi: "Bạn có muốn đặt trước nhà hàng rồi mới đến ăn không?" },
           { id: "12A_9", ch: 12, sec: "12A", ja: "{毎日|まいにち}、{歯|は}を{磨|みが}いてから{寝|ね}ますか。", vi: "Hàng ngày bạn đều đánh răng xong mới đi ngủ chứ?" },
           { id: "12A_10", ch: 12, sec: "12A", ja: "{毎日|まいにち}、{朝|あさ}ごはんを{食|た}べてから、{会社|かいしゃ}／{学校|がっこう}へ{行|い}きますか。", vi: "Hàng ngày bạn đều ăn sáng xong mới đi làm/đi học đúng không?" },
@@ -428,7 +434,7 @@
           { id: "12B_2", ch: 12, sec: "12B", ja: "{今|いま}、～さんのところでは{空|そら}が{曇|く}っていますか。", vi: "Bây giờ ở chỗ của bạn trời có đang âm u nhiều mây không?" },
           { id: "12B_3", ch: 12, sec: "12B", ja: "いつも、{授業|じゅぎょう}の{後|あと}で、{何|なに}をしていますか。", vi: "Thường thì sau giờ học bạn đang làm gì?" },
           { id: "12B_4", ch: 12, sec: "12B", ja: "～さんは、{何|なに}かスポーツをしていますか。", vi: "Bạn có đang chơi môn thể thao nào không?" },
-          { id: "12B_5", ch: 12, sec: "12B", ja: "{休み|やすみ}の{日|ひ}は、いつも{何|なに}をしていますか。", vi: "Vào ngày nghỉ bạn thường làm gì?" },
+          { id: "12B_5", ch: 12, sec: "12B", ja: "{休|やす}みの{日|ひ}は、いつも{何|なに}をしていますか。", vi: "Vào ngày nghỉ bạn thường làm gì?" },
           { id: "12B_6", ch: 12, sec: "12B", ja: "{毎日|まいにち}、どこで{昼|ひる}ごはんを{食|た}べていますか。", vi: "Hàng ngày bạn đang ăn trưa ở đâu?" },
           { id: "12B_7", ch: 12, sec: "12B", ja: "{毎日|まいにち}、{何時間|なんじかん}ぐらい{寝|ね}ていますか。", vi: "Hàng ngày bạn đang ngủ khoảng mấy tiếng?" },
           { id: "12B_8", ch: 12, sec: "12B", ja: "{一週間|いっしゅうかん}に、{何回|なんかい}ぐらい{日本語|にほんご}を{勉強|べんきょう}していますか。", vi: "Một tuần bạn đang học tiếng Nhật khoảng mấy lần?" },
@@ -449,7 +455,7 @@
 
           // ===== CHƯƠNG 13 =====
           // --- 13A ---
-          { id: "13A_1", ch: 13, sec: "13A", ja: "{授業|じゅぎょう}の{後|あと}で、{何|なに}か{食べ|た}たいですか。", vi: "Sau giờ học, bạn có muốn ăn gì đó không? (Gợi ý: Trả lời dùng 何でも)" },
+          { id: "13A_1", ch: 13, sec: "13A", ja: "{授業|じゅぎょう}の{後|あと}で、{何|なに}か{食|た}べたいですか。", vi: "Sau giờ học, bạn có muốn ăn gì đó không? (Gợi ý: Trả lời dùng 何でも)" },
           { id: "13A_2", ch: 13, sec: "13A", ja: "{日本|にほん}では、{何歳|なんさい}からビールを{飲|の}んでもいいですか。", vi: "Ở Nhật Bản, từ mấy tuổi thì được phép uống bia?" },
           { id: "13A_3", ch: 13, sec: "13A", ja: "{授業中|じゅぎょうちゅう}、たばこを{吸|す}ってもいいですか。", vi: "Trong giờ học, tôi có thể hút thuốc được không?" },
           { id: "13A_4", ch: 13, sec: "13A", ja: "{試験中|しけんちゅう}、{辞書|じしょ}を{使|つか}ってもいいですか。", vi: "Trong giờ thi, tôi có thể dùng từ điển được không?" },
@@ -478,7 +484,7 @@
           { id: "14A_2", ch: 14, sec: "14A", ja: "{今朝|けさ}、たくさん{食|た}べましたか。", vi: "Sáng nay bạn có ăn nhiều không? (Gợi ý: Trả lời dùng ~しか〜Vない)" },
           { id: "14A_3", ch: 14, sec: "14A", ja: "{昨日|きのう}、{何時間|なんじかん}ぐらい{寝|ね}ましたか。", vi: "Hôm qua bạn ngủ khoảng mấy tiếng? (Gợi ý: Trả lời dùng ~しか〜Vない)" },
           { id: "14A_4", ch: 14, sec: "14A", ja: "{今|いま}、{財布|さいふ}の{中|なか}にお{金|かね}がたくさんありますか。", vi: "Bây giờ trong ví có nhiều tiền không? (Gợi ý: Trả lời dùng ~しか〜Vない)" },
-          { id: "14A_5", ch: 14, sec: "14A", ja: "～さんの{会社|かいしゃ}／{学校|がっこう}は、お{正月|しょうがつ}の{休み|やすみ}が20{日|にち}くらいありますか。", vi: "Công ty/trường học của bạn được nghỉ Tết khoảng 20 ngày phải không? (Gợi ý: Trả lời dùng ~しか〜Vない)" },
+          { id: "14A_5", ch: 14, sec: "14A", ja: "～さんの{会社|かいしゃ}／{学校|がっこう}は、お{正月|しょうがつ}の{休|やす}みが20{日|にち}くらいありますか。", vi: "Công ty/trường học của bạn được nghỉ Tết khoảng 20 ngày phải không? (Gợi ý: Trả lời dùng ~しか〜Vない)" },
           { id: "14A_6", ch: 14, sec: "14A", ja: "{昨日|きのう}、{家|いえ}で{何時間|なんじかん}くらい{勉強|べんきょう}しましたか。", vi: "Hôm qua bạn học bài ở nhà khoảng mấy tiếng? (Gợi ý: Trả lời dùng ~だけ)" },
           { id: "14A_7", ch: 14, sec: "14A", ja: "{毎日|まいにち}、{授業|じゅぎょう}がありますか。", vi: "Hàng ngày bạn đều có giờ học phải không? (Gợi ý: Trả lời dùng ~だけ)" },
           { id: "14A_8", ch: 14, sec: "14A", ja: "{毎日|まいにち}、{授業|じゅぎょう}がありますか。", vi: "Hàng ngày bạn đều có giờ học phải không? (Gợi ý: Trả lời dùng ~だけ)" },
@@ -495,7 +501,7 @@
           { id: "14B_7", ch: 14, sec: "14B", ja: "どんな{人|ひと}なら{結婚|けっこん}したいですか。", vi: "Người như thế nào thì bạn muốn kết hôn cùng?" },
           { id: "14B_8", ch: 14, sec: "14B", ja: "コーヒーの{悪|わる}さを{知|し}っていますか。", vi: "Bạn có biết tác hại của cà phê không?" },
           { id: "14B_9", ch: 14, sec: "14B", ja: "インターネットのよさを{知|し}っていますか。どうしてですか。", vi: "Bạn có biết điểm tốt của Internet không? Tại sao?" },
-          { id: "14B_10", ch: 14, sec: "14B", ja: "{冬|ふゆ}の{寒|さむ}さが{好き|す}ですか。{嫌い|きら}ですか。どうしてですか。", vi: "Bạn thích hay ghét cái lạnh của mùa đông? Tại sao?" },
+          { id: "14B_10", ch: 14, sec: "14B", ja: "{冬|ふゆ}の{寒|さむ}さが{好|す}きですか。{嫌|きら}いですか。どうしてですか。", vi: "Bạn thích hay ghét cái lạnh của mùa đông? Tại sao?" },
         ];
 
         // ─── CẤU TRÚC CHƯƠNG / SECTION ───────────────────────────────────────────
@@ -532,6 +538,17 @@
           const [ttsName, setTtsName] = useState('');
           const [limitCount, setLimitCount] = useState(0); // 0 = tất cả
 
+          // ── Ghi âm + nhận diện giọng nói ──
+          const [micEnabled, setMicEnabled] = useState(true);   // bật khu vực ghi âm khi luyện
+          const [recording, setRecording] = useState(false);
+          const [audioURL, setAudioURL] = useState('');         // link nghe lại bản ghi của học viên
+          const [heard, setHeard] = useState('');               // máy nghe được gì (transcript)
+          const [micError, setMicError] = useState('');
+          const recorderRef = useRef(null);
+          const recognitionRef = useRef(null);
+          const streamRef = useRef(null);
+          const autoStopRef = useRef(null);
+
           useEffect(() => {
             const initVoices = () => {
               const all = window.speechSynthesis.getVoices();
@@ -552,16 +569,24 @@
             return text.replace(/～さん/g, name + 'さん').replace(/～/g, name);
           };
 
-          // Câu có dấu "/" hoặc "／" là cách ghi phương án thay thế (vd: 学校/会社, へ/に).
+          // Dấu "/" hoặc "／" = ghi 2 (hoặc nhiều) phương án thay thế.
           // TTS chỉ đọc phương án ĐẦU TIÊN cho tự nhiên; màn hình vẫn hiện đầy đủ.
+          // Có 2 loại:
+          //  (a) Ở mức CÂU: hai câu hỏi hoàn chỉnh nối bằng "/" (vd: "…ますか。/ …ますか。").
+          //      Nhận biết: dấu "/" đứng ngay sau 。？！ hoặc sau "か" (đuôi câu hỏi) → bỏ hết phần sau.
+          //  (b) Ở mức TỪ: hai từ thay thế (vd: {会社|…}／{学校|…}, へ/に, {国|くに}／{ふるさと|ふるさと}).
+          //      Nhận biết: mỗi phương án là 1 cụm furigana {…} hoặc 1 chuỗi kana → bỏ dấu "/" và phương án phía sau.
           const cleanSlash = raw => {
             let s = raw;
-            // 1. Thay thế ở mức câu/mệnh đề: kết thúc bằng か。？！ rồi gặp dấu / → bỏ phần sau
-            s = s.replace(/(ますか|ですか|ました|です|ます|か|。|？|！)\s*[\/／][\s\S]*$/u, '$1');
-            // 2. Thay thế 2 cụm furigana: {A|a}/{B|b} → {A|a}
-            s = s.replace(/(\{[^}]+\})\s*[\/／]\s*\{[^}]+\}/gu, '$1');
-            // 3. Thay thế kana/kana: へ/に → へ
-            s = s.replace(/([ぁ-んァ-ヶー])[\/／]([ぁ-んァ-ヶー]+)/gu, '$1');
+            // (a) Mức câu: "/" ngay sau 。？！ hoặc "か" → giữ lại câu đầu, bỏ phần còn lại.
+            s = s.replace(/([。！？?」]|か)\s*[\/／][\s\S]*$/u, '$1');
+            // (b) Mức từ: bỏ "/" + phương án phía sau (cụm {…} hoặc chuỗi kana).
+            //     Lặp lại để xử lý cả trường hợp 3 phương án: {朝|…}／{昼|…}／{晩|…}.
+            let prev;
+            do {
+              prev = s;
+              s = s.replace(/[\/／]\s*(\{[^{}]*\}|[ぁ-んァ-ヶーゝゞ゛゜]+)/u, '');
+            } while (s !== prev);
             return s;
           };
 
@@ -578,7 +603,9 @@
             let lastIndex = 0, match;
             while ((match = regex.exec(named)) !== null) {
               if (match.index > lastIndex) parts.push(named.substring(lastIndex, match.index));
-              parts.push(<ruby key={match.index} className="mx-[1px]">{match[1]}<rt className="text-indigo-500 text-[0.45em] font-medium tracking-widest">{match[2]}</rt></ruby>);
+              // Khi mặt chữ trùng cách đọc (vd: {ふるさと|ふるさと}) thì hiện chữ thường, không thêm furigana thừa.
+              if (match[1] === match[2]) parts.push(match[1]);
+              else parts.push(<ruby key={match.index} className="mx-[1px]">{match[1]}<rt className="text-indigo-500 text-[0.45em] font-medium tracking-widest">{match[2]}</rt></ruby>);
               lastIndex = regex.lastIndex;
             }
             if (lastIndex < named.length) parts.push(named.substring(lastIndex));
@@ -593,6 +620,81 @@
             if (selectedVoiceURI) { const v = voices.find(v => v.voiceURI === selectedVoiceURI); if (v) u.voice = v; }
             window.speechSynthesis.speak(u);
           }, [voiceSpeed, selectedVoiceURI, voices, displayName, ttsName]);
+
+          // ── Ghi âm câu trả lời + nhận diện giọng ──
+          // Dừng mọi thứ đang ghi và giải phóng micro. Không xoá bản ghi cũ.
+          const stopRecording = useCallback(() => {
+            if (autoStopRef.current) { clearTimeout(autoStopRef.current); autoStopRef.current = null; }
+            try { if (recorderRef.current && recorderRef.current.state !== 'inactive') recorderRef.current.stop(); } catch (e) {}
+            try { if (recognitionRef.current) recognitionRef.current.stop(); } catch (e) {}
+            setRecording(false);
+          }, []);
+
+          // Xoá bản ghi + transcript (khi chuyển câu hoặc ghi lại từ đầu).
+          const clearRecording = useCallback(() => {
+            stopRecording();
+            setAudioURL(prev => { if (prev) URL.revokeObjectURL(prev); return ''; });
+            setHeard(''); setMicError('');
+          }, [stopRecording]);
+
+          const startRecording = () => {
+            if (!CAN_RECORD) { setMicError('Trình duyệt này không hỗ trợ ghi âm.'); return; }
+            clearRecording();
+            window.speechSynthesis.cancel(); // tránh thu luôn giọng máy đang đọc câu hỏi
+            navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+              streamRef.current = stream;
+
+              // 1) Ghi âm bằng MediaRecorder
+              const chunks = [];
+              let mr;
+              try { mr = new MediaRecorder(stream); }
+              catch (e) { setMicError('Không khởi tạo được máy ghi âm.'); stream.getTracks().forEach(t => t.stop()); return; }
+              mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+              mr.onstop = () => {
+                try {
+                  const blob = new Blob(chunks, { type: mr.mimeType || 'audio/webm' });
+                  if (blob.size) setAudioURL(URL.createObjectURL(blob));
+                } catch (e) {}
+                if (streamRef.current) { streamRef.current.getTracks().forEach(t => t.stop()); streamRef.current = null; }
+              };
+              recorderRef.current = mr;
+              mr.start();
+
+              // 2) Nhận diện giọng (nếu trình duyệt hỗ trợ) — chạy song song, best-effort
+              if (SpeechRecognitionAPI) {
+                try {
+                  const rec = new SpeechRecognitionAPI();
+                  rec.lang = 'ja-JP'; rec.interimResults = true; rec.continuous = true;
+                  rec.onresult = ev => {
+                    let txt = '';
+                    for (let i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript;
+                    setHeard(txt);
+                  };
+                  rec.onerror = ev => {
+                    if (ev.error === 'no-speech') setMicError('Chưa nghe thấy giọng nói — thử nói to hơn nhé.');
+                    else if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') setMicError('Micro bị chặn. Hãy cấp quyền micro cho trang.');
+                    else if (ev.error === 'network') setMicError('Nhận diện giọng cần mạng (và trình duyệt Chrome). Bản ghi âm vẫn hoạt động bình thường.');
+                  };
+                  recognitionRef.current = rec;
+                  rec.start();
+                } catch (e) { /* transcript là tuỳ chọn, bỏ qua nếu lỗi */ }
+              }
+
+              setRecording(true);
+              // Tự dừng sau 20s để tránh kẹt
+              autoStopRef.current = setTimeout(() => stopRecording(), 20000);
+            }).catch(e => {
+              setMicError('Không dùng được micro. Hãy cho phép quyền micro, và mở trang qua https:// hoặc localhost (mở trực tiếp file có thể bị chặn).');
+            });
+          };
+
+          // Dọn dẹp khi rời trang / unmount
+          useEffect(() => () => {
+            try { if (recorderRef.current && recorderRef.current.state !== 'inactive') recorderRef.current.stop(); } catch (e) {}
+            try { if (recognitionRef.current) recognitionRef.current.stop(); } catch (e) {}
+            if (streamRef.current) streamRef.current.getTracks().forEach(t => t.stop());
+            if (autoStopRef.current) clearTimeout(autoStopRef.current);
+          }, []);
 
           // ── Selection helpers ──
           const allSections = Object.values(CHAPTER_STRUCTURE).flat();
@@ -643,6 +745,7 @@
           const startAll = () => { selectAll(); };
 
           const loadQuestion = qData => {
+            clearRecording();
             setActiveQuestion(qData); setShowText(false); setShowHint(false);
             setTimeout(() => speakText(qData.ja), 500);
           };
@@ -766,6 +869,24 @@
                   <div className="flex justify-between text-xs text-slate-400 mt-1"><span>Chậm</span><span>Nhanh</span></div>
                 </div>
 
+                {/* Mic / speech settings */}
+                <div className="bg-rose-50 p-4 rounded-xl border border-rose-100">
+                  <label className="flex items-center justify-between cursor-pointer">
+                    <span className="text-sm font-bold text-rose-800 flex items-center gap-2">🎙️ Ghi âm & nhận diện giọng nói</span>
+                    <button type="button" onClick={() => setMicEnabled(v => !v)}
+                      className={`relative w-11 h-6 rounded-full transition-colors ${micEnabled ? 'bg-rose-500' : 'bg-slate-300'}`}>
+                      <span className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform ${micEnabled ? 'translate-x-5' : ''}`}></span>
+                    </button>
+                  </label>
+                  <p className="text-xs text-rose-700/80 mt-2">
+                    Khi luyện, bạn có thể ghi âm câu trả lời rồi nghe lại và so với giọng mẫu.
+                    {SpeechRecognitionAPI
+                      ? ' Trình duyệt này có nhận diện giọng — sẽ hiện chữ máy nghe được.'
+                      : ' Trình duyệt này chỉ ghi âm & nghe lại (nhận diện giọng cần Chrome/Edge trên máy tính).'}
+                  </p>
+                  <p className="text-[11px] text-rose-600/70 mt-1">Cần cho phép quyền micro. Nên mở app qua https:// hoặc localhost để micro hoạt động ổn định.</p>
+                </div>
+
                 {/* Start buttons */}
                 <div className="space-y-3">
                   <button onClick={startPractice}
@@ -803,13 +924,13 @@
                 <div className="bg-white px-4 py-3 flex justify-between items-center shadow-sm">
                   <div className="text-sm font-bold text-slate-500">Câu <span className="text-indigo-600">{stats.total + 1}</span>/{total}</div>
                   <div className="bg-indigo-100 text-indigo-800 text-xs font-bold px-3 py-1 rounded-full">{activeQuestion.sec}</div>
-                  <button onClick={() => { window.speechSynthesis.cancel(); setAppState('home'); }} className="text-slate-400 text-sm font-medium">Thoát</button>
+                  <button onClick={() => { window.speechSynthesis.cancel(); clearRecording(); setAppState('home'); }} className="text-slate-400 text-sm font-medium">Thoát</button>
                 </div>
                 <div className="h-1 bg-slate-100"><div className="h-full bg-indigo-400 transition-all" style={{width: pct+'%'}}></div></div>
                 <div className="flex-1 p-6 flex flex-col items-center justify-center">
                   <button onClick={() => speakText(activeQuestion.ja)}
                     className="w-24 h-24 bg-gradient-to-br from-indigo-100 to-purple-100 text-indigo-600 rounded-full flex items-center justify-center hover:scale-105 active:scale-95 transition-transform shadow-md mb-6 text-4xl">🔊</button>
-                  <p className="text-slate-400 text-sm mb-5 text-center italic">Nghe → Tự trả lời → Bấm loa để nghe lại</p>
+                  <p className="text-slate-400 text-sm mb-5 text-center italic">{micEnabled && CAN_RECORD ? 'Nghe → Ghi âm câu trả lời → Nghe lại & so với mẫu' : 'Nghe → Tự trả lời → Bấm loa để nghe lại'}</p>
                   <div className="w-full bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col items-center min-h-[150px] justify-center">
                     {showText ? (
                       <div className="text-center animate-fade-in w-full">
@@ -824,6 +945,49 @@
                   </div>
                   {showText && !showHint && (
                     <button onClick={() => setShowHint(true)} className="mt-4 text-sm text-slate-400 underline hover:text-slate-600">Xem nghĩa / gợi ý</button>
+                  )}
+
+                  {micEnabled && (
+                    <div className="w-full mt-5">
+                      {!CAN_RECORD ? (
+                        <p className="text-xs text-center text-slate-400 bg-slate-100 rounded-lg p-2">Trình duyệt này không hỗ trợ ghi âm. Dùng Chrome trên máy tính để có đầy đủ tính năng.</p>
+                      ) : (
+                        <React.Fragment>
+                          <button
+                            onClick={recording ? stopRecording : startRecording}
+                            className={`w-full py-3 rounded-xl font-bold flex items-center justify-center gap-2 active:scale-95 transition-all ${
+                              recording ? 'bg-red-500 text-white shadow-lg shadow-red-200 animate-pulse' : 'bg-white text-rose-600 border-2 border-rose-200'}`}>
+                            {recording ? '⏹️ Dừng ghi âm' : '🎙️ Ghi âm câu trả lời'}
+                          </button>
+
+                          {recording && (
+                            <div className="mt-3 text-center">
+                              <span className="inline-flex items-center gap-2 text-sm text-red-500 font-semibold">
+                                <span className="w-2.5 h-2.5 bg-red-500 rounded-full animate-ping"></span>Đang nghe... hãy nói câu trả lời
+                              </span>
+                              {heard && <p className="mt-2 text-sm text-slate-500 italic">“{heard}”</p>}
+                            </div>
+                          )}
+
+                          {!recording && audioURL && (
+                            <div className="mt-3 bg-white rounded-xl border border-slate-200 p-3 animate-fade-in">
+                              <div className="flex items-center gap-2 mb-2">
+                                <span className="text-xs font-bold text-slate-500">▶️ Nghe lại câu bạn vừa nói:</span>
+                                <button onClick={() => speakText(activeQuestion.ja)} className="ml-auto text-xs text-indigo-500 font-semibold underline">nghe mẫu 🔊</button>
+                              </div>
+                              <audio controls src={audioURL} className="w-full h-9"></audio>
+                              {heard && (
+                                <p className="mt-2 text-sm text-slate-600"><span className="text-slate-400">Máy nghe được:</span> <span className="font-semibold">{heard}</span></p>
+                              )}
+                              {!heard && SpeechRecognitionAPI && <p className="mt-2 text-xs text-slate-400">Không bắt được chữ — nhưng bản ghi âm vẫn nghe lại được.</p>}
+                              {!SpeechRecognitionAPI && <p className="mt-2 text-xs text-slate-400">Nhận diện chữ chỉ chạy trên Chrome/Edge; ở đây chỉ ghi âm & nghe lại.</p>}
+                            </div>
+                          )}
+
+                          {micError && <p className="mt-2 text-xs text-center text-amber-700 bg-amber-50 rounded-lg p-2">{micError}</p>}
+                        </React.Fragment>
+                      )}
+                    </div>
                   )}
                 </div>
                 <div className="bg-white p-5 border-t border-slate-100 rounded-t-3xl">
