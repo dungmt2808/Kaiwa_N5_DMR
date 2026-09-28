@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Luyện Phản Xạ Kaiwa N5</title>
+    <title>Luyện Phản Xạ Kaiwa N5 · N4</title>
     <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
@@ -31,7 +31,10 @@
         // Ví dụ thêm chương mới:    { id: "15A_1", ch: 15, sec: "15A", ja: "...", vi: "..." }
         // ─────────────────────────────────────────────────────────────────────────
         const KAIWA_DATA = [
-// ===== CHƯƠNG 1 =====
+          // ╔══════════════════════════════════════════════════════════════╗
+          // ║                 PHẦN N5 — CHƯƠNG 1 → 14                      ║
+          // ╚══════════════════════════════════════════════════════════════╝
+          // ===== CHƯƠNG 1 =====
           // --- 1A ---
           { id: "1A_1", ch: 1, sec: "1A", ja: "～さんは{銀行員|ぎんこういん}ですか。", vi: "Bạn ～ có phải là nhân viên ngân hàng không?" },
           { id: "1A_2", ch: 1, sec: "1A", ja: "すみません、お{名前|なまえ}は？～さんは{何歳|なんさい}／{おいくつ|おいくつ}ですか。", vi: "Xin lỗi, tên bạn là gì? Bạn ～ mấy tuổi/bao nhiêu tuổi vậy?" },
@@ -502,6 +505,527 @@
           { id: "14B_8", ch: 14, sec: "14B", ja: "コーヒーの{悪|わる}さを{知|し}っていますか。", vi: "Bạn có biết tác hại của cà phê không?" },
           { id: "14B_9", ch: 14, sec: "14B", ja: "インターネットのよさを{知|し}っていますか。どうしてですか。", vi: "Bạn có biết điểm tốt của Internet không? Tại sao?" },
           { id: "14B_10", ch: 14, sec: "14B", ja: "{冬|ふゆ}の{寒|さむ}さが{好|す}きですか。{嫌|きら}いですか。どうしてですか。", vi: "Bạn thích hay ghét cái lạnh của mùa đông? Tại sao?" },
+
+          // ╔══════════════════════════════════════════════════════════════╗
+          // ║                 PHẦN N4 — CHƯƠNG 15 → 33                     ║
+          // ║   Nguồn: GUNGUN JOUTATSU N4 – Dũng Mori – List Kaiwa 1:1     ║
+          // ╚══════════════════════════════════════════════════════════════╝
+          // ===== CHƯƠNG 15 =====
+          // --- 15A ---
+          { id: "15A_1", ch: 15, sec: "15A", ja: "もうすぐ{雨|あめ}が{降|ふ}るでしょう？", vi: "Sắp mưa rồi nhỉ?" },
+          { id: "15A_2", ch: 15, sec: "15A", ja: "{今日|きょう}はちょっと{暑|あつ}いよね。{明日|あした}も{暑|あつ}いでしょう？", vi: "Hôm nay hơi nóng nhỉ. Ngày mai chắc cũng nóng nhỉ? (Gợi ý: Mùa thu - đông thì đổi thành: 今日はちょっと寒いよね。明日も寒いでしょう？)" },
+          { id: "15A_3", ch: 15, sec: "15A", ja: "{今|いま}、{東京|とうきょう}の{天気|てんき}はどうですか。", vi: "Bây giờ thời tiết ở Tokyo thế nào? (Gợi ý: Trả lời dùng でしょう)" },
+          { id: "15A_4", ch: 15, sec: "15A", ja: "{月曜日|げつようび}の{朝|あさ}、{電車|でんしゃ}もバスも{込|こ}んでいるでしょう？", vi: "Sáng thứ Hai chắc cả tàu điện lẫn xe buýt đều đông nhỉ?" },
+          { id: "15A_5", ch: 15, sec: "15A", ja: "ハノイからホチミンまで、{飛行機|ひこうき}でどのくらいかかる？", vi: "Từ Hà Nội đến TP. Hồ Chí Minh đi máy bay mất khoảng bao lâu? (Gợi ý: Trả lời dùng でしょう)" },
+          { id: "15A_6", ch: 15, sec: "15A", ja: "{何月|なんがつ}に{日本|にほん}へ{行|い}けば、{桜|さくら}が{見|み}られますか。", vi: "Đi Nhật vào tháng mấy thì có thể ngắm hoa anh đào?" },
+          { id: "15A_7", ch: 15, sec: "15A", ja: "{冬|ふゆ}にどこへ{行|い}けば、{雪|ゆき}を{見|み}ることができますか？", vi: "Mùa đông đi đâu thì có thể ngắm tuyết? (Gợi ý: Trả lời dùng でしょう)" },
+          { id: "15A_8", ch: 15, sec: "15A", ja: "{野菜|やさい}は、よく{食|た}べてもいい？", vi: "Ăn rau nhiều có được không? (Gợi ý: Trả lời dùng だろう)" },
+          { id: "15A_9", ch: 15, sec: "15A", ja: "コーヒーは、よく{飲|の}んでもいい？", vi: "Uống cà phê nhiều có được không? (Gợi ý: Trả lời dùng だろう)" },
+          { id: "15A_10", ch: 15, sec: "15A", ja: "～さんの{実家|じっか}は、10{年|ねん}の{後|あと}、どんなところ？", vi: "Quê nhà của bạn ～ 10 năm sau sẽ là nơi như thế nào? (Gợi ý: Trả lời dùng だろう)" },
+          // --- 15B ---
+          { id: "15B_1", ch: 15, sec: "15B", ja: "ベトナムのどこに{行|い}けば、{雪|ゆき}が{見|み}られる？", vi: "Đi đến đâu ở Việt Nam thì có thể ngắm tuyết? (Gợi ý: Trả lời dùng かもしれない)" },
+          { id: "15B_2", ch: 15, sec: "15B", ja: "ハノイからホチミンまで、{飛行機|ひこうき}でどのくらいかかります？", vi: "Từ Hà Nội đến TP. Hồ Chí Minh đi máy bay mất khoảng bao lâu? (Gợi ý: Trả lời dùng かもしれません)" },
+          { id: "15B_3", ch: 15, sec: "15B", ja: "{明日|あした}の{天気|てんき}はどうですか？", vi: "Thời tiết ngày mai thế nào? (Gợi ý: Trả lời dùng みたい)" },
+          { id: "15B_4", ch: 15, sec: "15B", ja: "{空港|くうこう}に{人|ひと}が{集|あつ}まっています。{何|なに}かありましたか。", vi: "Mọi người đang tập trung ở sân bay. Có chuyện gì à? (Gợi ý: Phán đoán, dùng ようです)" },
+          { id: "15B_5", ch: 15, sec: "15B", ja: "この{店|みせ}の{前|まえ}には、たくさんの{人|ひと}が{並|なら}んでいますね。", vi: "Trước cửa hàng này có rất nhiều người đang xếp hàng nhỉ. (Gợi ý: Phán đoán, dùng ようです)" },
+          { id: "15B_6", ch: 15, sec: "15B", ja: "{彼|かれ}は、{大丈夫|だいじょうぶ}ですか。", vi: "Anh ấy có ổn không? (Gợi ý: Phán đoán, dùng みたいです)" },
+          { id: "15B_7", ch: 15, sec: "15B", ja: "{車|くるま}が{動|うご}きませんね。{何|なに}かありましたか。", vi: "Xe ô tô không nhúc nhích nhỉ. Có chuyện gì à? (Gợi ý: Phán đoán, dùng みたい)" },
+          { id: "15B_8", ch: 15, sec: "15B", ja: "{雨|あめ}が{降|ふ}っていますか。", vi: "Trời có đang mưa không? (Gợi ý: Phán đoán, dùng はずです)" },
+          { id: "15B_9", ch: 15, sec: "15B", ja: "この{店|みせ}はもう{閉|し}まっていますか。", vi: "Cửa hàng này đã đóng cửa rồi à? (Gợi ý: Phán đoán, dùng はずです)" },
+          { id: "15B_10", ch: 15, sec: "15B", ja: "あの{人|ひと}は{何|なに}をしますか。", vi: "Người kia sẽ làm gì? (Gợi ý: Phán đoán, dùng はずです)" },
+          // ===== CHƯƠNG 16 =====
+          // --- 16A ---
+          { id: "16A_1", ch: 16, sec: "16A", ja: "{明日|あした}の{天気|てんき}はどうですか。", vi: "Thời tiết ngày mai thế nào? (Gợi ý: Truyền đạt thông tin đã nghe, dùng そうです)" },
+          { id: "16A_2", ch: 16, sec: "16A", ja: "{彼|かれ}は、{恋人|こいびと}がいる？", vi: "Anh ấy có người yêu chưa? (Gợi ý: Truyền đạt thông tin đã nghe, dùng らしい)" },
+          { id: "16A_3", ch: 16, sec: "16A", ja: "{彼|かれ}は、{去年|きょねん}の{試験|しけん}に{合格|ごうかく}した？", vi: "Anh ấy đã đỗ kỳ thi năm ngoái chưa? (Gợi ý: Truyền đạt thông tin đã nghe, dùng らしい)" },
+          { id: "16A_4", ch: 16, sec: "16A", ja: "{次|つぎ}のオリンピックはどこでやる？", vi: "Thế vận hội (Olympic) lần tới tổ chức ở đâu? (Gợi ý: Truyền đạt thông tin đã nghe, dùng みたい)" },
+          { id: "16A_5", ch: 16, sec: "16A", ja: "{彼|かれ}は、どうして{週末|しゅうまつ}のパーティーに{来|こ}なかった？", vi: "Tại sao anh ấy không đến bữa tiệc cuối tuần? (Gợi ý: Truyền đạt thông tin đã nghe, dùng みたい)" },
+          { id: "16A_6", ch: 16, sec: "16A", ja: "{彼|かれ}は、どんな{人|ひと}？", vi: "Anh ấy là người như thế nào? (Gợi ý: Truyền đạt thông tin đã nghe, dùng らしい)" },
+          { id: "16A_7", ch: 16, sec: "16A", ja: "{先週|せんしゅう}、どこかで{地震|じしん}があった？", vi: "Tuần trước có động đất ở đâu đó à? (Gợi ý: Truyền đạt thông tin đã nghe, dùng みたい)" },
+          { id: "16A_8", ch: 16, sec: "16A", ja: "{昔|むかし}、{彼|かれ}はどんな{仕事|しごと}をしましたか。", vi: "Ngày xưa anh ấy đã làm công việc gì? (Gợi ý: Truyền đạt thông tin đã nghe, dùng そう)" },
+          { id: "16A_9", ch: 16, sec: "16A", ja: "{彼|かれ}はいつ{国|くに}に{帰|かえ}りますか。", vi: "Khi nào anh ấy về nước? (Gợi ý: Truyền đạt thông tin đã nghe, dùng そう)" },
+          { id: "16A_10", ch: 16, sec: "16A", ja: "{日本|にほん}は、{昨日|きのう}の{試合|しあい}に{勝|か}ちましたか。", vi: "Nhật Bản đã thắng trận đấu hôm qua chưa? (Gợi ý: Truyền đạt thông tin đã nghe, dùng そう)" },
+          // --- 16B ---
+          { id: "16B_1", ch: 16, sec: "16B", ja: "{明日|あした}の{天気|てんき}はどうですか。", vi: "Thời tiết ngày mai thế nào? (Gợi ý: Trả lời dùng 天気予報で・〜と言っていました)" },
+          { id: "16B_2", ch: 16, sec: "16B", ja: "{次|つぎ}の{授業|じゅぎょう}には、テストがありますか。", vi: "Buổi học tới có bài kiểm tra không? (Gợi ý: Trả lời dùng 先生は・〜と言っていましたよ)" },
+          { id: "16B_3", ch: 16, sec: "16B", ja: "{漢字|かんじ}を{全部|ぜんぶ}{覚|おぼ}えなければなりませんか。", vi: "Có phải nhớ hết tất cả chữ Hán không? (Gợi ý: Trả lời dùng いいえ・先生は・〜と言っていましたよ)" },
+          { id: "16B_4", ch: 16, sec: "16B", ja: "～さんの{実家|じっか}はどんなところですか。", vi: "Quê nhà của bạn ～ là nơi như thế nào? (Gợi ý: Trả lời dùng し・し)" },
+          { id: "16B_5", ch: 16, sec: "16B", ja: "～さんのお{母|かあ}さんは、どんな{人|ひと}ですか。", vi: "Mẹ của bạn ～ là người như thế nào? (Gợi ý: Trả lời dùng し・し)" },
+          { id: "16B_6", ch: 16, sec: "16B", ja: "～さんの{仕事|しごと}は、どうですか。", vi: "Công việc của bạn ～ thế nào? (Gợi ý: Trả lời dùng し・し)" },
+          { id: "16B_7", ch: 16, sec: "16B", ja: "{日本語|にほんご}はどうですか。", vi: "Tiếng Nhật thế nào? (Gợi ý: Trả lời dùng と思います)" },
+          { id: "16B_8", ch: 16, sec: "16B", ja: "{先生|せんせい}はどんな{人|ひと}ですか。", vi: "Thầy/cô giáo là người như thế nào? (Gợi ý: Trả lời dùng と思います)" },
+          { id: "16B_9", ch: 16, sec: "16B", ja: "ベトナムの{料理|りょうり}はどうですか。", vi: "Món ăn Việt Nam thế nào? (Gợi ý: Trả lời dùng と思います)" },
+          { id: "16B_10", ch: 16, sec: "16B", ja: "{日本|にほん}はいつが{一番|いちばん}きれいですか", vi: "Nhật Bản đẹp nhất vào khi nào? (Gợi ý: Trả lời dùng と思います)" },
+          // ===== CHƯƠNG 17 =====
+          // --- 17A ---
+          { id: "17A_1", ch: 17, sec: "17A", ja: "{授業|じゅぎょう}の{後|あと}、{一緒|いっしょ}にカフェに{行|い}きませんか。", vi: "Sau giờ học, đi cà phê cùng nhau không? (Gợi ý: Trả lời dùng すみません・んです)" },
+          { id: "17A_2", ch: 17, sec: "17A", ja: "{明日|あした}、{飲|の}みに{行|い}きませんか。", vi: "Ngày mai đi nhậu không? (Gợi ý: Trả lời dùng すみません・んですよ)" },
+          { id: "17A_3", ch: 17, sec: "17A", ja: "{週末|しゅうまつ}、{一緒|いっしょ}に{映画|えいが}を{見|み}に{行|い}きませんか。", vi: "Cuối tuần, đi xem phim cùng nhau không? (Gợi ý: Trả lời dùng すみません・んです)" },
+          { id: "17A_4", ch: 17, sec: "17A", ja: "チョコレート、いかがですか。", vi: "Bạn ăn sô-cô-la không? (Gợi ý: Trả lời dùng すみません・んです)" },
+          { id: "17A_5", ch: 17, sec: "17A", ja: "サッカーの{試合|しあい}を{見|み}に{行|い}ったことがありますか。", vi: "Bạn đã từng đi xem trận đấu bóng đá chưa? (Gợi ý: Trả lời dùng いいえ・んです)" },
+          { id: "17A_6", ch: 17, sec: "17A", ja: "どうして{日本語|にほんご}を{勉強|べんきょう}しているんですか。", vi: "Tại sao bạn lại học tiếng Nhật? (Gợi ý: Trả lời dùng んです)" },
+          { id: "17A_7", ch: 17, sec: "17A", ja: "どうして DŨNG MORIセンターで{勉強|べんきょう}しているんですか。", vi: "Tại sao bạn lại học ở trung tâm Dũng Mori? (Gợi ý: Trả lời dùng んです)" },
+          { id: "17A_8", ch: 17, sec: "17A", ja: "{何|なん}でしょうか。", vi: "Có chuyện gì vậy ạ? (Bạn cần gì ạ?) (Gợi ý: Trả lời dùng んですが・ちょっと手伝ってくれませんか)" },
+          { id: "17A_9", ch: 17, sec: "17A", ja: "{何|なに}か{考|かんが}えているみたいね。どうしたの？", vi: "Trông như đang suy nghĩ gì đó nhỉ. Có chuyện gì thế? (Gợi ý: Trả lời dùng 実は・んだ)" },
+          { id: "17A_10", ch: 17, sec: "17A", ja: "～さん、{元気|げんき}ないなあ。どうしたの？", vi: "～ trông không có sức sống gì cả. Có chuyện gì thế? (Gợi ý: Trả lời dùng 実は・んだ)" },
+          // --- 17B ---
+          { id: "17B_1", ch: 17, sec: "17B", ja: "どこに{住|す}んでいるんですか。", vi: "Bạn đang sống ở đâu vậy? (Gợi ý: Trả lời dùng んです)" },
+          { id: "17B_2", ch: 17, sec: "17B", ja: "{一日|いちにち}にどのくらい{日本語|にほんご}を{勉強|べんきょう}しているんですか。", vi: "Một ngày bạn học tiếng Nhật khoảng bao lâu vậy? (Gợi ý: Trả lời dùng んです)" },
+          { id: "17B_3", ch: 17, sec: "17B", ja: "{映画|えいが}が{好|す}きですか。どんな{映画|えいが}をよく{見|み}ているんですか。", vi: "Bạn có thích phim không? Bạn hay xem phim thể loại gì vậy?" },
+          { id: "17B_4", ch: 17, sec: "17B", ja: "スポーツが{好|す}きですか。どんなスポーツをよくしているんですか。", vi: "Bạn có thích thể thao không? Bạn hay chơi môn thể thao nào vậy?" },
+          { id: "17B_5", ch: 17, sec: "17B", ja: "{昨日|きのう}、ショッピングモールで{有名|ゆうめい}な{人|ひと}を{見|み}ましたよ。", vi: "Hôm qua, tôi đã thấy một người nổi tiếng ở trung tâm thương mại đấy. (Gợi ý: Đặt câu hỏi lại, dùng 誰・んですか)" },
+          { id: "17B_6", ch: 17, sec: "17B", ja: "{最近|さいきん}、{旅行|りょこう}に{行|い}ったんです。", vi: "Gần đây tôi đã đi du lịch đấy. (Gợi ý: Đặt câu hỏi lại, dùng どこ・んですか)" },
+          { id: "17B_7", ch: 17, sec: "17B", ja: "{最近|さいきん}、{面白|おもしろ}いドラマを{見|み}たんです。", vi: "Gần đây tôi đã xem một bộ phim truyền hình hay lắm. (Gợi ý: Đặt câu hỏi lại, dùng 何・んですか)" },
+          { id: "17B_8", ch: 17, sec: "17B", ja: "{昨日|きのう}、12{時間|じかん}ぐらい{寝|ね}ましたよ。", vi: "Hôm qua tôi đã ngủ khoảng 12 tiếng đấy. (Gợi ý: Hỏi lại thể hiện ngạc nhiên, dùng も・んですか)" },
+          { id: "17B_9", ch: 17, sec: "17B", ja: "{昨日|きのう}、デパートでシャツを 10{枚|まい}{買|か}いましたよ。", vi: "Hôm qua tôi đã mua 10 cái áo sơ mi ở trung tâm thương mại đấy. (Gợi ý: Hỏi lại thể hiện ngạc nhiên, dùng も・んですか)" },
+          { id: "17B_10", ch: 17, sec: "17B", ja: "{子供|こども}が5{人|にん}いますよ。", vi: "Tôi có 5 đứa con đấy. (Gợi ý: Hỏi lại thể hiện ngạc nhiên, dùng も・んですか)" },
+          { id: "17B_11", ch: 17, sec: "17B", ja: "～さんの{仕事|しごと}は、どうですか。", vi: "Công việc của bạn ～ thế nào? (Gợi ý: Trả lời dùng し・し)" },
+          { id: "17B_12", ch: 17, sec: "17B", ja: "{日本語|にほんご}はどうですか。", vi: "Tiếng Nhật thế nào? (Gợi ý: Trả lời dùng と思います)" },
+          { id: "17B_13", ch: 17, sec: "17B", ja: "{先生|せんせい}はどんな{人|ひと}ですか。", vi: "Thầy/cô giáo là người như thế nào? (Gợi ý: Trả lời dùng と思います)" },
+          { id: "17B_14", ch: 17, sec: "17B", ja: "ベトナムの{料理|りょうり}はどうですか。", vi: "Món ăn Việt Nam thế nào? (Gợi ý: Trả lời dùng と思います)" },
+          { id: "17B_15", ch: 17, sec: "17B", ja: "{日本|にほん}はいつが{一番|いちばん}きれいですか", vi: "Nhật Bản đẹp nhất vào khi nào? (Gợi ý: Trả lời dùng と思います)" },
+          // ===== CHƯƠNG 18 =====
+          // --- 18A ---
+          { id: "18A_1", ch: 18, sec: "18A", ja: "～さん、{嬉|うれ}しそうですね。{何|なに}かいいことあったんですか？", vi: "～ trông có vẻ vui nhỉ. Có chuyện gì tốt à?" },
+          { id: "18A_2", ch: 18, sec: "18A", ja: "～さん、{今日|きょう}は{元気|げんき}なさそうですね。どうしたんですか？", vi: "Hôm nay ～ trông có vẻ không khỏe nhỉ. Có chuyện gì vậy?" },
+          { id: "18A_3", ch: 18, sec: "18A", ja: "{今|いま}、{黒|くろ}い{雲|くも}が{多|おお}いんですよ。", vi: "Bây giờ có nhiều mây đen lắm đấy. (Gợi ý: Trả lời dùng そうです)" },
+          { id: "18A_4", ch: 18, sec: "18A", ja: "{一日中|いちにちじゅう}{雨|あめ}が{降|ふ}れば、{洗濯物|せんたくもの}は{乾|かわ}きますか。", vi: "Nếu mưa cả ngày thì quần áo phơi có khô không? (Gợi ý: Trả lời dùng そうです)" },
+          { id: "18A_5", ch: 18, sec: "18A", ja: "{今年|ことし}、{日本語|にほんご}の{試験|しけん}に{合格|ごうかく}できそうですか。", vi: "Năm nay bạn có vẻ đỗ được kỳ thi tiếng Nhật không? (Gợi ý: Trả lời dùng そうです)" },
+          { id: "18A_6", ch: 18, sec: "18A", ja: "{明日|あした}、{飲|の}み{会|かい}に{行|い}けそうですか。", vi: "Ngày mai bạn có vẻ đi được buổi nhậu không? (Gợi ý: Trả lời dùng いいえ・そうです)" },
+          { id: "18A_7", ch: 18, sec: "18A", ja: "{先生|せんせい}は、{次|つぎ}の{授業|じゅぎょう}に{漢字|かんじ}のテストがあると{言|い}っていました。{全部|ぜんぶ}{漢字|かんじ}を{覚|おぼ}えられそうですか。", vi: "Thầy/cô nói buổi học tới có bài kiểm tra chữ Hán. Bạn có vẻ nhớ được hết chữ Hán không? (Gợi ý: Trả lời dùng いいえ・そうです)" },
+          { id: "18A_8", ch: 18, sec: "18A", ja: "{文法|ぶんぽう}は、{全部|ぜんぶ}{会話|かいわ}で{使|つか}えそうですか。", vi: "Bạn có vẻ dùng được hết ngữ pháp khi hội thoại không? (Gợi ý: Trả lời dùng そうです)" },
+          { id: "18A_9", ch: 18, sec: "18A", ja: "ベトナムの{料理|りょうり}を、{日本語|にほんご}で{紹介|しょうかい}できそうですか。", vi: "Bạn có vẻ giới thiệu được món ăn Việt Nam bằng tiếng Nhật không? (Gợi ý: Trả lời dùng そうです)" },
+          { id: "18A_10", ch: 18, sec: "18A", ja: "{自分|じぶん}で{料理|りょうり}を{作|つく}れそうですか。", vi: "Bạn có vẻ tự nấu ăn được không? (Gợi ý: Trả lời dùng そうです)" },
+          // --- 18B ---
+          { id: "18B_1", ch: 18, sec: "18B", ja: "{野菜|やさい}は、{食|た}べる{前|まえ}に、{洗|あら}わなければいけませんか。", vi: "Rau thì trước khi ăn có phải rửa không? (Gợi ý: Trả lời dùng はい・きれい・洗う)" },
+          { id: "18B_2", ch: 18, sec: "18B", ja: "ビールは、{飲|の}む{前|まえ}に、{冷|ひ}やさなくてもいいですか。", vi: "Bia thì trước khi uống không làm lạnh cũng được à? (Gợi ý: Trả lời dùng いいえ・6°C・冷やす)" },
+          { id: "18B_3", ch: 18, sec: "18B", ja: "{最近|さいきん}、{遅|おそ}く{起|お}きています。どうすればいいですか。", vi: "Dạo này tôi toàn dậy muộn. Tôi nên làm thế nào? (Gợi ý: Trả lời dùng 早い・寝る)" },
+          { id: "18B_4", ch: 18, sec: "18B", ja: "ケーキは 1つしかありませんが、{家族|かぞく}には 5{人|にん}いるんですが、どうすればいいですか？", vi: "Bánh kem chỉ có 1 cái mà nhà có 5 người, nên làm thế nào? (Gợi ý: Trả lời dùng 5つ・分ける)" },
+          { id: "18B_5", ch: 18, sec: "18B", ja: "{来週|らいしゅう}、{美容院|びよういん}に{行|い}きますか。", vi: "Tuần sau bạn có đi tiệm làm tóc không? (Gợi ý: Trả lời dùng はい・髪・短い・する)" },
+          { id: "18B_6", ch: 18, sec: "18B", ja: "{毎日|まいにち}、{運動|うんどう}すれば、{体調|たいちょう}はどうなりますか。", vi: "Nếu tập thể dục mỗi ngày thì thể trạng sẽ trở nên thế nào?" },
+          { id: "18B_7", ch: 18, sec: "18B", ja: "{最近|さいきん}の{天気|てんき}は、どうなりましたか。", vi: "Thời tiết dạo này đã trở nên thế nào?" },
+          { id: "18B_8", ch: 18, sec: "18B", ja: "{将来|しょうらい}、{何|なに}になりたいですか。", vi: "Trong tương lai, bạn muốn trở thành gì?" },
+          { id: "18B_9", ch: 18, sec: "18B", ja: "あまり{練習|れんしゅう}しなくても、{日本語|にほんご}が{上手|じょうず}になりますか。", vi: "Dù không luyện tập mấy thì tiếng Nhật có giỏi lên không?" },
+          { id: "18B_10", ch: 18, sec: "18B", ja: "ベトナムは、100{年後|ねんご}、どうなりますか。", vi: "Việt Nam 100 năm sau sẽ trở nên thế nào?" },
+          { id: "18B_11", ch: 18, sec: "18B", ja: "{日本語|にほんご}はどうですか。", vi: "Tiếng Nhật thế nào? (Gợi ý: Trả lời dùng と思います)" },
+          { id: "18B_12", ch: 18, sec: "18B", ja: "{先生|せんせい}はどんな{人|ひと}ですか。", vi: "Thầy/cô giáo là người như thế nào? (Gợi ý: Trả lời dùng と思います)" },
+          { id: "18B_13", ch: 18, sec: "18B", ja: "ベトナムの{料理|りょうり}はどうですか。", vi: "Món ăn Việt Nam thế nào? (Gợi ý: Trả lời dùng と思います)" },
+          { id: "18B_14", ch: 18, sec: "18B", ja: "{日本|にほん}はいつが{一番|いちばん}きれいですか", vi: "Nhật Bản đẹp nhất vào khi nào? (Gợi ý: Trả lời dùng と思います)" },
+          // ===== CHƯƠNG 19 =====
+          // --- 19A ---
+          { id: "19A_1", ch: 19, sec: "19A", ja: "{日本|にほん}では、{水|みず}は、{飲|の}む{前|まえ}に、100℃に{沸|わ}かさなくてもいいですか。", vi: "Ở Nhật, nước trước khi uống không cần đun sôi đến 100°C cũng được à?" },
+          { id: "19A_2", ch: 19, sec: "19A", ja: "{日本|にほん}では、ゴミをどこにでもすててもいいですか。", vi: "Ở Nhật, vứt rác ở bất cứ đâu cũng được à?" },
+          { id: "19A_3", ch: 19, sec: "19A", ja: "{日本|にほん}では、どこにでも{止|と}めてもいいですか。", vi: "Ở Nhật, đỗ (xe) ở bất cứ đâu cũng được à?" },
+          { id: "19A_4", ch: 19, sec: "19A", ja: "お{皿|さら}などを{割|わ}ったことがありますか。", vi: "Bạn đã từng làm vỡ bát đĩa chưa?" },
+          { id: "19A_5", ch: 19, sec: "19A", ja: "{大切|たいせつ}なものを{壊|こわ}したことがありますか。それは{何|なん}ですか。", vi: "Bạn đã từng làm hỏng đồ quan trọng chưa? Đó là gì?" },
+          { id: "19A_6", ch: 19, sec: "19A", ja: "{財布|さいふ}を{落|お}としたことがありますか。いつですか。", vi: "Bạn đã từng đánh rơi ví chưa? Khi nào?" },
+          { id: "19A_7", ch: 19, sec: "19A", ja: "～さんの{家|いえ}の{近|ちか}くに、{高|たか}いビルが{建|た}っていますか。", vi: "Gần nhà bạn ～ có tòa nhà cao tầng nào được xây không?" },
+          { id: "19A_8", ch: 19, sec: "19A", ja: "{痩|や}せたいんだけど、どうすればいい？", vi: "Tớ muốn gầy đi, nên làm thế nào?" },
+          { id: "19A_9", ch: 19, sec: "19A", ja: "{夏|なつ}になったら、{天気|てんき}はどうなりますか。", vi: "Khi sang hè, thời tiết sẽ trở nên thế nào? (Gợi ý: Trả lời dùng 温まる)" },
+          { id: "19A_10", ch: 19, sec: "19A", ja: "いつ{生|う}まれましたか。", vi: "Bạn sinh ra khi nào?" },
+          // --- 19B ---
+          { id: "19B_1", ch: 19, sec: "19B", ja: "～さんの{部屋|へや}の{壁|かべ}に、{時計|とけい}がかけてありますか。", vi: "Trên tường phòng bạn ～ có treo đồng hồ không?" },
+          { id: "19B_2", ch: 19, sec: "19B", ja: "～さんの{部屋|へや}に{何|なに}か{飾|かざ}ってありますか。", vi: "Trong phòng bạn ～ có trang trí gì không?" },
+          { id: "19B_3", ch: 19, sec: "19B", ja: "～さんの{携帯電話|けいたいでんわ}はどこに{置|お}いてありますか。", vi: "Điện thoại di động của bạn ～ đang được để ở đâu?" },
+          { id: "19B_4", ch: 19, sec: "19B", ja: "～さんの{財布|さいふ}はどこに{置|お}いてありますか。", vi: "Ví của bạn ～ đang được để ở đâu?" },
+          { id: "19B_5", ch: 19, sec: "19B", ja: "{昨日|きのう}のゴミは、もう{捨|す}ててありますか。", vi: "Rác hôm qua đã được vứt đi chưa?" },
+          { id: "19B_6", ch: 19, sec: "19B", ja: "{明日|あした}の{服|ふく}は、もう{用意|ようい}してありますか。", vi: "Quần áo cho ngày mai đã chuẩn bị sẵn chưa?" },
+          { id: "19B_7", ch: 19, sec: "19B", ja: "{週末|しゅうまつ}の{予定|よてい}は、もう{決|き}めてありますか。", vi: "Kế hoạch cuối tuần đã quyết định sẵn chưa?" },
+          { id: "19B_8", ch: 19, sec: "19B", ja: "{次|つぎ}の{授業|じゅぎょう}を{準備|じゅんび}してありますか。", vi: "Bạn đã chuẩn bị sẵn cho buổi học tới chưa?" },
+          // ===== CHƯƠNG 20 =====
+          // --- 20A ---
+          { id: "20A_1", ch: 20, sec: "20A", ja: "{今|いま}{一番|いちばん}{買|か}いたいものは{何|なん}ですか。", vi: "Bây giờ thứ bạn muốn mua nhất là gì?" },
+          { id: "20A_2", ch: 20, sec: "20A", ja: "これまで{勉強|べんきょう}した{漢字|かんじ}は{覚|おぼ}えられましたか。", vi: "Những chữ Hán đã học đến giờ bạn có nhớ được không?" },
+          { id: "20A_3", ch: 20, sec: "20A", ja: "これまでノートに{書|か}いたものはもう{一度|いちど}{見|み}ましたか。", vi: "Những thứ đã viết vào vở đến giờ bạn đã xem lại lần nữa chưa?" },
+          { id: "20A_4", ch: 20, sec: "20A", ja: "～さんの{会社|かいしゃ}は、{何|なに}をする{会社|かいしゃ}ですか。", vi: "Công ty của bạn ～ là công ty làm gì? (Gợi ý: Trả lời dùng 会社です)" },
+          { id: "20A_5", ch: 20, sec: "20A", ja: "DŨNG MORI {会社|かいしゃ}は、{何|なに}をする{会社|かいしゃ}ですか。", vi: "Công ty Dũng Mori là công ty làm gì? (Gợi ý: Trả lời dùng 会社です)" },
+          { id: "20A_6", ch: 20, sec: "20A", ja: "よく{話|はな}す{人|ひと}が{好|す}きですか。どうしてですか。", vi: "Bạn có thích người nói nhiều không? Tại sao?" },
+          { id: "20A_7", ch: 20, sec: "20A", ja: "{初|はじ}めて{日本語|にほんご}を{勉強|べんきょう}したところは、どこですか。", vi: "Nơi bạn học tiếng Nhật lần đầu tiên là ở đâu?" },
+          { id: "20A_8", ch: 20, sec: "20A", ja: "{一緒|いっしょ}に{旅行|りょこう}に{行|い}く{人|ひと}は{誰|だれ}ですか。", vi: "Người đi du lịch cùng bạn là ai?" },
+          { id: "20A_9", ch: 20, sec: "20A", ja: "{人気|にんき}がある{店|みせ}には、{行|い}きたいですか。どうしてですか。", vi: "Bạn có muốn đến những quán được yêu thích (đông khách) không? Tại sao?" },
+          { id: "20A_10", ch: 20, sec: "20A", ja: "どんな{料理|りょうり}がすきですか。{野菜|やさい}がたくさん{入|はい}っている{料理|りょうり}は{好|す}きですか。", vi: "Bạn thích món ăn gì? Bạn có thích món có nhiều rau không?" },
+          // --- 20B ---
+          { id: "20B_1", ch: 20, sec: "20B", ja: "{今|いま}{一番|いちばん}{会|あ}いたい{人|ひと}は{誰|だれ}ですか。", vi: "Bây giờ người bạn muốn gặp nhất là ai?" },
+          { id: "20B_2", ch: 20, sec: "20B", ja: "よく{食|た}べるベトナム{料理|りょうり}は{何|なん}ですか。", vi: "Món Việt Nam bạn hay ăn là gì?" },
+          { id: "20B_3", ch: 20, sec: "20B", ja: "{週末|しゅうまつ}よく{行|い}くところはどこですか。", vi: "Nơi bạn hay đến vào cuối tuần là đâu?" },
+          { id: "20B_4", ch: 20, sec: "20B", ja: "どんな{人|ひと}と{一緒|いっしょ}に{旅行|りょこう}に{行|い}きたいですか。", vi: "Bạn muốn đi du lịch cùng người như thế nào? (Gợi ý: Trả lời dùng 明るい・よく話す)" },
+          { id: "20B_5", ch: 20, sec: "20B", ja: "{日本語|にほんご}を{勉強|べんきょう}した{理由|りゆう}は{何|なん}ですか。", vi: "Lý do bạn học tiếng Nhật là gì?" },
+          { id: "20B_6", ch: 20, sec: "20B", ja: "{週末|しゅうまつ}は、{友達|ともだち}とカフェに{行|い}く{約束|やくそく}がありますか。", vi: "Cuối tuần bạn có hẹn đi cà phê với bạn bè không?" },
+          { id: "20B_7", ch: 20, sec: "20B", ja: "{育|そだ}ったところは、どんなところですか。", vi: "Nơi bạn lớn lên là nơi như thế nào? (Gợi ý: Trả lời dùng 木・多い)" },
+          { id: "20B_8", ch: 20, sec: "20B", ja: "{将来|しょうらい}、どんな{仕事|しごと}をしたいですか。", vi: "Trong tương lai, bạn muốn làm công việc như thế nào? (Gợi ý: Trả lời dùng 日本語・使う)" },
+          { id: "20B_9", ch: 20, sec: "20B", ja: "{将来|しょうらい}、どんな{仕事|しごと}をしたいですか。", vi: "Trong tương lai, bạn muốn làm công việc như thế nào? (Gợi ý: Trả lời dùng 日本語・使う)" },
+          { id: "20B_10", ch: 20, sec: "20B", ja: "ベトナムでは、{黒|くろ}い{服|ふく}を{着|き}ている{人|ひと}は、{結婚式|けっこんしき}に{参加|さんか}できますか。", vi: "Ở Việt Nam, người mặc đồ đen có được tham dự đám cưới không?" },
+          // --- 20C ---
+          { id: "20C_1", ch: 20, sec: "20C", ja: "パソコンから{変|へん}な{音|おと}がすれば、どうすればいいですか。", vi: "Nếu máy tính phát ra tiếng lạ thì nên làm thế nào?" },
+          { id: "20C_2", ch: 20, sec: "20C", ja: "{図書館|としょかん}にはどんなにおいがしますか。", vi: "Ở thư viện có mùi gì?" },
+          { id: "20C_3", ch: 20, sec: "20C", ja: "～さんの{部屋|へや}から{海|うみ}が{見|み}えますか。", vi: "Từ phòng bạn ～ có nhìn thấy biển không?" },
+          { id: "20C_4", ch: 20, sec: "20C", ja: "{家|いえ}の{前|まえ}から、けんかしているような{声|こえ}が{聞|き}こえれば、どうすればいいですか。", vi: "Nếu nghe thấy tiếng như đang cãi nhau trước cửa nhà thì nên làm thế nào?" },
+          { id: "20C_5", ch: 20, sec: "20C", ja: "{家|いえ}の{前|まえ}で{誰|だれ}かが{倒|たお}れているのが{見|み}えれば、どうしますか。", vi: "Nếu nhìn thấy ai đó đang ngã gục trước cửa nhà thì bạn sẽ làm gì?" },
+          { id: "20C_6", ch: 20, sec: "20C", ja: "{夜|よる}、{外|そと}から{泣|な}いている{声|こえ}が{聞|き}こえれば、どうしますか。", vi: "Ban đêm, nếu nghe thấy tiếng khóc từ bên ngoài thì bạn sẽ làm gì?" },
+          { id: "20C_7", ch: 20, sec: "20C", ja: "{誰|だれ}かが{財布|さいふ}を{落|お}とすのが{見|み}えれば、どうしますか。", vi: "Nếu nhìn thấy ai đó đánh rơi ví thì bạn sẽ làm gì?" },
+          { id: "20C_8", ch: 20, sec: "20C", ja: "{韓国語|かんこくご}がわかりますか。", vi: "Bạn có hiểu tiếng Hàn không?" },
+          { id: "20C_9", ch: 20, sec: "20C", ja: "フォーの{作|つく}り{方|かた}がわかりますか。", vi: "Bạn có biết cách nấu phở không?" },
+          { id: "20C_10", ch: 20, sec: "20C", ja: "{明日|あした}の{天気|てんき}がわかりますか。", vi: "Bạn có biết thời tiết ngày mai không?" },
+          { id: "20C_11", ch: 20, sec: "20C", ja: "この{部屋|へや}に{猫|ねこ}が{何匹|なんびき}いますか。", vi: "Trong phòng này có mấy con mèo?" },
+          { id: "20C_12", ch: 20, sec: "20C", ja: "この{部屋|へや}に{何|なに}がいますか", vi: "Trong phòng này có con gì? (Gợi ý: Trả lời dùng と)" },
+          { id: "20C_13", ch: 20, sec: "20C", ja: "この{机|つくえ}の{上|うえ}に、{何|なに}がありますか。", vi: "Trên cái bàn này có gì?" },
+          // ===== CHƯƠNG 21 =====
+          // --- 21A ---
+          { id: "21A_1", ch: 21, sec: "21A", ja: "～さん、{料理|りょうり}をするのが{上手|じょうず}ですか。", vi: "～ có giỏi nấu ăn không?" },
+          { id: "21A_2", ch: 21, sec: "21A", ja: "～さん、{本|ほん}を{読|よ}むのが{好|す}きですか。", vi: "～ có thích đọc sách không?" },
+          { id: "21A_3", ch: 21, sec: "21A", ja: "～さん、{初|はじ}めて{会|あ}った{人|ひと}と{友達|ともだち}になるのが{上手|じょうず}ですか。", vi: "～ có giỏi kết bạn với người mới gặp lần đầu không?" },
+          { id: "21A_4", ch: 21, sec: "21A", ja: "{夜|よる}{一人|ひとり}で{帰|かえ}るのはどう{思|おも}いますか。", vi: "Bạn nghĩ sao về việc đi về một mình vào ban đêm?" },
+          { id: "21A_5", ch: 21, sec: "21A", ja: "たくさんの{人|ひと}の{前|まえ}で{話|はな}すのはどう{思|おも}いますか。", vi: "Bạn nghĩ sao về việc nói trước đông người?" },
+          { id: "21A_6", ch: 21, sec: "21A", ja: "{一人|ひとり}でカフェに{行|い}くのはどう{思|おも}いますか。", vi: "Bạn nghĩ sao về việc đi cà phê một mình?" },
+          { id: "21A_7", ch: 21, sec: "21A", ja: "{日本語|にほんご}の{勉強|べんきょう}を{始|はじ}めたのはいつですか。", vi: "Bạn bắt đầu học tiếng Nhật từ khi nào?" },
+          { id: "21A_8", ch: 21, sec: "21A", ja: "～さんが{生|う}まれたのはどこですか。", vi: "Nơi ～ sinh ra là ở đâu?" },
+          { id: "21A_9", ch: 21, sec: "21A", ja: "どうして{日本語|にほんご}の{勉強|べんきょう}を{始|はじ}めましたか。", vi: "Tại sao bạn bắt đầu học tiếng Nhật? (Gợi ý: Trả lời dùng のは・からです)" },
+          { id: "21A_10", ch: 21, sec: "21A", ja: "どうして DŨNG MORIセンターで{勉強|べんきょう}していますか。", vi: "Tại sao bạn học ở trung tâm Dũng Mori? (Gợi ý: Trả lời dùng のは・からです)" },
+          // --- 21B ---
+          { id: "21B_1", ch: 21, sec: "21B", ja: "{日本|にほん}には、{地震|じしん}が{多|おお}いのを{知|し}っていますか。", vi: "Bạn có biết ở Nhật hay có động đất không?" },
+          { id: "21B_2", ch: 21, sec: "21B", ja: "{日本|にほん}では、{車|くるま}やバイクは{道|みち}の{左側|ひだりがわ}を{走|はし}るのを{知|し}っていますか。", vi: "Bạn có biết ở Nhật, ô tô và xe máy đi bên trái đường không?" },
+          { id: "21B_3", ch: 21, sec: "21B", ja: "{日本|にほん}には、ゴールデンウイークがあるのを{知|し}っていますか。", vi: "Bạn có biết ở Nhật có kỳ nghỉ Tuần lễ Vàng (Golden Week) không?" },
+          { id: "21B_4", ch: 21, sec: "21B", ja: "{近|ちか}くに{雷|かみなり}が{落|お}ちるのを{見|み}たことがありますか。", vi: "Bạn đã từng thấy sét đánh ở gần mình chưa?" },
+          { id: "21B_5", ch: 21, sec: "21B", ja: "{道|みち}で{誰|だれ}かが{倒|たお}れるのを{見|み}たことがありますか。", vi: "Bạn đã từng thấy ai đó ngã trên đường chưa?" },
+          { id: "21B_6", ch: 21, sec: "21B", ja: "お{母|かあ}さんがカラオケで{歌|うた}っているのを{聞|き}いたことがありますか。", vi: "Bạn đã từng nghe mẹ hát karaoke chưa?" },
+          { id: "21B_7", ch: 21, sec: "21B", ja: "{日本人|にほんじん}がベトナム{語|ご}で{話|はな}すのを{聞|き}いたことがありますか。", vi: "Bạn đã từng nghe người Nhật nói tiếng Việt chưa?" },
+          { id: "21B_8", ch: 21, sec: "21B", ja: "{宿題|しゅくだい}をするのを{忘|わす}れたことがありますか。", vi: "Bạn đã từng quên làm bài tập chưa?" },
+          { id: "21B_9", ch: 21, sec: "21B", ja: "お{金|かね}を{返|かえ}すのを{忘|わす}れたことがありますか。", vi: "Bạn đã từng quên trả tiền chưa?" },
+          { id: "21B_10", ch: 21, sec: "21B", ja: "{日本語|にほんご}を{勉強|べんきょう}するのをあきらめたいと{思|おも}ったことがありますか。", vi: "Bạn đã từng nghĩ muốn bỏ cuộc việc học tiếng Nhật chưa?" },
+          // ===== CHƯƠNG 22 =====
+          // --- 22A ---
+          { id: "22A_1", ch: 22, sec: "22A", ja: "「立入禁止」：これは{何|なん}と{読|よ}みますか。どういう{意味|いみ}ですか。", vi: "「立入禁止」: Cái này đọc là gì? Nghĩa là gì?" },
+          { id: "22A_2", ch: 22, sec: "22A", ja: "「使用禁止」：これは{何|なん}と{読|よ}みますか。どういう{意味|いみ}ですか。", vi: "「使用禁止」: Cái này đọc là gì? Nghĩa là gì?" },
+          { id: "22A_3", ch: 22, sec: "22A", ja: "「Quả vải」は、{日本語|にほんご}で{何|なん}と{言|い}いますか。", vi: "\"Quả vải\" tiếng Nhật nói là gì?" },
+          { id: "22A_4", ch: 22, sec: "22A", ja: "「Chúc mừng sinh nhật」は、{日本語|にほんご}で{何|なん}と{言|い}いますか。", vi: "\"Chúc mừng sinh nhật\" tiếng Nhật nói là gì?" },
+          { id: "22A_5", ch: 22, sec: "22A", ja: "「あけましておめでとう」は、ベトナム{語|ご}で{何|なん}と{言|い}いますか。", vi: "\"あけましておめでとう\" tiếng Việt nói là gì?" },
+          { id: "22A_6", ch: 22, sec: "22A", ja: "「{禁煙|きんえん}」はどういう{意味|いみ}ですか。", vi: "\"禁煙\" nghĩa là gì?" },
+          { id: "22A_7", ch: 22, sec: "22A", ja: "「スマホ{禁止|きんし}」はどういう{意味|いみ}ですか。", vi: "\"スマホ禁止\" nghĩa là gì?" },
+          { id: "22A_8", ch: 22, sec: "22A", ja: "「{無料|むりょう}」はどういう{意味|いみ}ですか。", vi: "\"無料\" nghĩa là gì?" },
+          { id: "22A_9", ch: 22, sec: "22A", ja: "「Cấm chụp ảnh」：あれは、{何|なん}と{書|か}いてありますか。どういう{意味|いみ}ですか。", vi: "\"Cấm chụp ảnh\": Cái kia viết là gì? Nghĩa là gì?" },
+          { id: "22A_10", ch: 22, sec: "22A", ja: "「Cấm mang theo đồ ăn, đồ uống」：あれは、{何|なん}と{書|か}いてありますか。どういう{意味|いみ}ですか。", vi: "\"Cấm mang theo đồ ăn, đồ uống\": Cái kia viết là gì? Nghĩa là gì?" },
+          // --- 22B ---
+          { id: "22B_1", ch: 22, sec: "22B", ja: "フィリピンって、{行|い}ったことがありますか。", vi: "Philippines ấy, bạn đã từng đến chưa?" },
+          { id: "22B_2", ch: 22, sec: "22B", ja: "{新幹線|しんかんせん}って、{乗|の}ったことがありますか。", vi: "Tàu Shinkansen ấy, bạn đã từng đi chưa?" },
+          { id: "22B_3", ch: 22, sec: "22B", ja: "「お{好|この}み{焼|や}き」って{知|し}っていますか。", vi: "Bạn có biết \"Okonomiyaki\" không?" },
+          { id: "22B_4", ch: 22, sec: "22B", ja: "ハノイってどんなところですか。", vi: "Hà Nội là nơi như thế nào?" },
+          { id: "22B_5", ch: 22, sec: "22B", ja: "{女性|じょせい}の{日|ひ}って{何|なん}ですか。", vi: "Ngày Phụ nữ là ngày gì?" },
+          { id: "22B_6", ch: 22, sec: "22B", ja: "「すみません」ってベトナム{語|ご}で{何|なん}て{言|い}うんですか。", vi: "\"すみません\" tiếng Việt nói là gì vậy?" },
+          { id: "22B_7", ch: 22, sec: "22B", ja: "「Chúc ngủ ngon」って{日本語|にほんご}で{何|なん}て{言|い}うんですか。", vi: "\"Chúc ngủ ngon\" tiếng Nhật nói là gì vậy?" },
+          { id: "22B_8", ch: 22, sec: "22B", ja: "「{駐車禁止|ちゅうしゃきんし}」：これは、{何|なん}と{読|よ}むの？どういう{意味|いみ}？", vi: "\"駐車禁止\": Cái này đọc là gì? Nghĩa là gì? (Gợi ý: Trả lời dùng って（いう）意味)" },
+          { id: "22B_9", ch: 22, sec: "22B", ja: "「ĐI CHẬM」：これは{何|なん}て{書|か}いてあるの？どういう{意味|いみ}？", vi: "\"ĐI CHẬM\": Cái này viết gì vậy? Nghĩa là gì? (Gợi ý: Trả lời dùng って（いう）意味)" },
+          { id: "22B_10", ch: 22, sec: "22B", ja: "「KHU VỰC NGUY HIỂM」：これは{何|なん}て{書|か}いてあるの？どういう{意味|いみ}？", vi: "\"KHU VỰC NGUY HIỂM\": Cái này viết gì vậy? Nghĩa là gì? (Gợi ý: Trả lời dùng って（いう）意味)" },
+          // ===== CHƯƠNG 23 =====
+          // --- 23A ---
+          { id: "23A_1", ch: 23, sec: "23A", ja: "{今年|ことし}のお{正月|しょうがつ}、お{年玉|としだま}をもらいましたか。", vi: "Tết năm nay bạn có được nhận tiền mừng tuổi không?" },
+          { id: "23A_2", ch: 23, sec: "23A", ja: "{先生|せんせい}に{何|なに}かもらったことがありますか。それは{何|なん}ですか。", vi: "Bạn đã từng được thầy/cô tặng gì chưa? Đó là gì?" },
+          { id: "23A_3", ch: 23, sec: "23A", ja: "{知|し}らない{人|ひと}にお{金|かね}をもらったことがありますか。いつですか。", vi: "Bạn đã từng được người lạ cho tiền chưa? Khi nào?" },
+          { id: "23A_4", ch: 23, sec: "23A", ja: "{会社|かいしゃ}で{誰|だれ}かに{手伝|てつだ}ってもらったことがありますか。その{人|ひと}は{誰|だれ}ですか。", vi: "Ở công ty bạn đã từng được ai đó giúp đỡ chưa? Người đó là ai?" },
+          { id: "23A_5", ch: 23, sec: "23A", ja: "お{金|かね}を{貸|か}してもらったことがありますか。いつですか。", vi: "Bạn đã từng được cho vay tiền chưa? Khi nào?" },
+          { id: "23A_6", ch: 23, sec: "23A", ja: "{両親|りょうしん}に{公園|こうえん}へ{連|つ}れて{行|い}ってもらったことがありますか。いつですか", vi: "Bạn đã từng được bố mẹ dẫn đi công viên chưa? Khi nào?" },
+          { id: "23A_7", ch: 23, sec: "23A", ja: "{誕生日|たんじょうび}に、{会社|かいしゃ}の{人|ひと}に{何|なに}かもらったことがありますか。", vi: "Vào sinh nhật, bạn đã từng được người ở công ty tặng gì chưa? (Gợi ý: Trả lời dùng いただきます)" },
+          { id: "23A_8", ch: 23, sec: "23A", ja: "{去年|きょねん}の{誕生日|たんじょうび}、{何|なに}をもらいましたか。", vi: "Sinh nhật năm ngoái bạn đã được tặng gì? (Gợi ý: Trả lời dùng いただきます)" },
+          { id: "23A_9", ch: 23, sec: "23A", ja: "{会社|かいしゃ}の{上司|じょうし}にごちそうしてもらったことがありますか。それは{何|なん}ですか。", vi: "Bạn đã từng được sếp ở công ty mời (đãi) ăn chưa? Đó là món gì? (Gợi ý: Trả lời dùng ていただきます)" },
+          { id: "23A_10", ch: 23, sec: "23A", ja: "DŨNG MORIセンターの{先生|せんせい}に{教|おし}えてもらったことは{何|なん}ですか。", vi: "Điều bạn đã được thầy/cô ở trung tâm Dũng Mori dạy cho là gì? (Gợi ý: Trả lời dùng ていただきます)" },
+          // --- 23B ---
+          { id: "23B_1", ch: 23, sec: "23B", ja: "～さん、{一番|いちばん}{行|い}きたいところを{教|おし}えてもらえませんか。", vi: "～ có thể cho tôi biết nơi bạn muốn đến nhất được không?" },
+          { id: "23B_2", ch: 23, sec: "23B", ja: "～さん、{亡|な}くなる{前|まえ}に{一番|いちばん}やりたいことを{教|おし}えてもらえませんか。", vi: "～ có thể cho tôi biết điều bạn muốn làm nhất trước khi qua đời được không?" },
+          { id: "23B_3", ch: 23, sec: "23B", ja: "ちょっとお{金|かね}を{貸|か}していただけませんか。", vi: "Có thể cho tôi vay một chút tiền được không ạ?" },
+          { id: "23B_4", ch: 23, sec: "23B", ja: "～さんの{両親|りょうしん}に{何|なに}をしてほしいと{思|おも}っていますか。", vi: "Bạn mong muốn bố mẹ mình làm gì cho bạn?" },
+          { id: "23B_5", ch: 23, sec: "23B", ja: "～さんの{子供|こども}に{何|なに}をしてほしいと{思|おも}っていますか。", vi: "Bạn mong muốn con của mình làm gì?" },
+          { id: "23B_6", ch: 23, sec: "23B", ja: "{先生|せんせい}に{何|なに}をしてほしいと{思|おも}っていますか。", vi: "Bạn mong muốn thầy/cô làm gì cho bạn?" },
+          { id: "23B_7", ch: 23, sec: "23B", ja: "{誕生日|たんじょうび}に、{会社|かいしゃ}の{人|ひと}に{何|なに}かもらったことがありますか。", vi: "Vào sinh nhật, bạn đã từng được người ở công ty tặng gì chưa? (Gợi ý: Trả lời dùng いただきます)" },
+          { id: "23B_8", ch: 23, sec: "23B", ja: "{誰|だれ}かに{借|か}りたお{金|かね}を{返|かえ}さなかったことがありますか。", vi: "Bạn đã từng không trả lại tiền đã vay của ai đó chưa?" },
+          { id: "23B_9", ch: 23, sec: "23B", ja: "ペットがいますか。{留守|るす}の{日|ひ}、ペットを{預|あず}かってもらう{人|ひと}は{誰|だれ}ですか。", vi: "Bạn có nuôi thú cưng không? Những hôm vắng nhà, ai là người trông giúp thú cưng?" },
+          { id: "23B_10", ch: 23, sec: "23B", ja: "{子供|こども}がいますか。{留守|るす}の{日|ひ}、{子供|こども}を{誰|だれ}かに{預|あず}けたことがありますか。", vi: "Bạn có con không? Những hôm vắng nhà, bạn đã từng gửi con cho ai đó trông chưa?" },
+          // --- 23C ---
+          { id: "23C_1", ch: 23, sec: "23C", ja: "{先生|せんせい}や{上司|じょうし}に{叱|しか}られたことがありますか。", vi: "Bạn đã từng bị thầy/cô hay cấp trên mắng chưa?" },
+          { id: "23C_2", ch: 23, sec: "23C", ja: "{学生|がくせい}のころ、いじめられたことがありますか。", vi: "Hồi còn đi học, bạn đã từng bị bắt nạt chưa?" },
+          { id: "23C_3", ch: 23, sec: "23C", ja: "{犬|いぬ}にかまれたことがありますか。", vi: "Bạn đã từng bị chó cắn chưa?" },
+          { id: "23C_4", ch: 23, sec: "23C", ja: "{最近|さいきん}、{何|なに}か{物|もの}を{盗|ぬす}まれたことがありますか。", vi: "Gần đây bạn có bị trộm mất đồ gì không?" },
+          { id: "23C_5", ch: 23, sec: "23C", ja: "{電車|でんしゃ}やバスの{中|なか}で、{足|あし}を{踏|ふ}まれたことがありますか。", vi: "Bạn đã từng bị giẫm vào chân trên tàu điện hay xe buýt chưa?" },
+          { id: "23C_6", ch: 23, sec: "23C", ja: "{誰|だれ}かに{財布|さいふ}を{盗|ぬす}まれたことがありますか。", vi: "Bạn đã từng bị ai đó trộm ví chưa?" },
+          { id: "23C_7", ch: 23, sec: "23C", ja: "{日記|にっき}を{読|よ}まれたことがありますか。", vi: "Bạn đã từng bị người khác đọc trộm nhật ký chưa?" },
+          { id: "23C_8", ch: 23, sec: "23C", ja: "コンピューターは{誰|だれ}によって{発明|はつめい}されましたか。", vi: "Máy tính được phát minh bởi ai?" },
+          { id: "23C_9", ch: 23, sec: "23C", ja: "2008{年|ねん}のオリンピックはどこで{開催|かいさい}されましたか。", vi: "Thế vận hội năm 2008 được tổ chức ở đâu?" },
+          { id: "23C_10", ch: 23, sec: "23C", ja: "～さんのペンは{何|なん}で{作|つく}られていますか。", vi: "Bút của bạn ～ được làm bằng gì?" },
+          { id: "23C_11", ch: 23, sec: "23C", ja: "この{部屋|へや}に{猫|ねこ}が{何匹|なんびき}いますか。", vi: "Trong phòng này có mấy con mèo?" },
+          { id: "23C_12", ch: 23, sec: "23C", ja: "この{部屋|へや}に{何|なに}がいますか", vi: "Trong phòng này có con gì? (Gợi ý: Trả lời dùng と)" },
+          { id: "23C_13", ch: 23, sec: "23C", ja: "この{机|つくえ}の{上|うえ}に、{何|なに}がありますか。", vi: "Trên cái bàn này có gì?" },
+          // ===== CHƯƠNG 24 =====
+          // --- 24A ---
+          { id: "24A_1", ch: 24, sec: "24A", ja: "{学生|がくせい}のころ、いじめられて{泣|な}いたことがありますか。", vi: "Hồi còn đi học, bạn đã từng bị bắt nạt đến phát khóc chưa?" },
+          { id: "24A_2", ch: 24, sec: "24A", ja: "{最近|さいきん}、{心配|しんぱい}で{寝|ね}られなかったことがありますか。", vi: "Gần đây bạn có lần nào lo lắng đến mất ngủ không?" },
+          { id: "24A_3", ch: 24, sec: "24A", ja: "～さん、コーヒーが{好|す}きですか。さとうを{入|い}れてコーヒーを{飲|の}みますか。", vi: "～ có thích cà phê không? Bạn có cho đường vào cà phê khi uống không?" },
+          { id: "24A_4", ch: 24, sec: "24A", ja: "{朝|あさ}ごはんを{食|た}べないで{会社|かいしゃ}や{学校|がっこう}に{行|い}くのは{体|からだ}によくないと{思|おも}いますか。どうしてですか。", vi: "Bạn có nghĩ việc không ăn sáng mà đi làm hay đi học là không tốt cho sức khỏe không? Tại sao?" },
+          { id: "24A_5", ch: 24, sec: "24A", ja: "シャワーを{浴|あ}びないで{寝|ね}たことがありますか。", vi: "Bạn đã từng đi ngủ mà không tắm chưa?" },
+          { id: "24A_6", ch: 24, sec: "24A", ja: "{誕生日|たんじょうび}に、どこにも{行|い}かないで、{家|いえ}で{勉強|べんきょう}したことがありますか。", vi: "Bạn đã từng không đi đâu cả vào ngày sinh nhật mà ở nhà học bài chưa?" },
+          { id: "24A_7", ch: 24, sec: "24A", ja: "{昼|ひる}ごはんを{作|つく}らないで、よくコンビニや{店|みせ}で{買|か}いますか。", vi: "Bạn có hay không nấu cơm trưa mà mua ở cửa hàng tiện lợi hay quán không?" },
+          { id: "24A_8", ch: 24, sec: "24A", ja: "スマホを{見|み}ながら{歩|ある}くのは{危|あぶ}ないと{思|おも}いますか。どうしてですか。", vi: "Bạn có nghĩ vừa đi vừa xem điện thoại là nguy hiểm không? Tại sao?" },
+          { id: "24A_9", ch: 24, sec: "24A", ja: "ベトナムでは、{携帯|けいたい}を{使|つか}いながら{運転|うんてん}してもいいですか。", vi: "Ở Việt Nam, vừa lái xe vừa dùng điện thoại có được không?" },
+          { id: "24A_10", ch: 24, sec: "24A", ja: "{子供|こども}のころテレビを{見|み}ながら、{食|た}べて、{両親|りょうしん}に{叱|しか}られたことがありますか。", vi: "Hồi nhỏ bạn đã từng bị bố mẹ mắng vì vừa ăn vừa xem tivi chưa?" },
+          // --- 24B ---
+          { id: "24B_1", ch: 24, sec: "24B", ja: "{今|いま}、どこに{住|す}んでいますか。その{場所|ばしょ}は{住|す}みやすいですか。", vi: "Bây giờ bạn đang sống ở đâu? Nơi đó có dễ sống không?" },
+          { id: "24B_2", ch: 24, sec: "24B", ja: "パソコンを{持|も}っていますか。どんなパソコンですか。そのパソコンは{使|つか}いやすいですか。", vi: "Bạn có máy tính không? Máy tính như thế nào? Máy tính đó có dễ dùng không?" },
+          { id: "24B_3", ch: 24, sec: "24B", ja: "～さんのお{父|とう}さんはどんな{人|ひと}ですか。{話|はな}しやすいですか。", vi: "Bố của bạn ～ là người như thế nào? Có dễ nói chuyện không?" },
+          { id: "24B_4", ch: 24, sec: "24B", ja: "この{季節|きせつ}は{風邪|かぜ}を{引|ひ}きやすいですか。どうすればもっと{元気|げんき}になりますか。", vi: "Mùa này có dễ bị cảm không? Làm thế nào để khỏe hơn?" },
+          { id: "24B_5", ch: 24, sec: "24B", ja: "ベトナムで、{一番|いちばん}{食|た}べにくい{料理|りょうり}は{何|なん}だと{思|おも}いますか。", vi: "Ở Việt Nam, bạn nghĩ món nào khó ăn nhất?" },
+          { id: "24B_6", ch: 24, sec: "24B", ja: "{何|なに}か{食|た}べやすいベトナム{料理|りょうり}のおすすめはありますか。", vi: "Bạn có gợi ý món Việt Nam nào dễ ăn không?" },
+          { id: "24B_7", ch: 24, sec: "24B", ja: "{料理|りょうり}が{辛|から}すぎて{口|くち}が{痛|いた}くなったことがありますか。{何|なん}の{料理|りょうり}ですか。", vi: "Bạn đã từng ăn món quá cay đến mức đau miệng chưa? Đó là món gì?" },
+          { id: "24B_8", ch: 24, sec: "24B", ja: "{勉強|べんきょう}しすぎて{頭|あたま}が{痛|いた}くなったことがありますか。いつですか。", vi: "Bạn đã từng học quá nhiều đến mức đau đầu chưa? Khi nào?" },
+          { id: "24B_9", ch: 24, sec: "24B", ja: "{給料|きゅうりょう}が{少|すく}なすぎる{会社|かいしゃ}で{働|はたら}いたことがありますか。", vi: "Bạn đã từng làm việc ở công ty trả lương quá thấp chưa?" },
+          { id: "24B_10", ch: 24, sec: "24B", ja: "{食|た}べすぎて{動|うご}けなくなったことがありますか。", vi: "Bạn đã từng ăn quá no đến mức không cử động nổi chưa?" },
+          // ===== CHƯƠNG 25 =====
+          // --- 25A ---
+          { id: "25A_1", ch: 25, sec: "25A", ja: "お{母|かあ}さんの{誕生日|たんじょうび}のプレゼントは、{何|なに}にしたいですか。", vi: "Quà sinh nhật mẹ, bạn muốn chọn tặng gì?" },
+          { id: "25A_2", ch: 25, sec: "25A", ja: "{旅行|りょこう}に{行|い}くなら、どこにしますか。どうしてですか。お{土産|みやげ}は{何|なに}にしますか。", vi: "Nếu đi du lịch thì bạn sẽ chọn đi đâu? Tại sao? Quà lưu niệm bạn sẽ chọn gì?" },
+          { id: "25A_3", ch: 25, sec: "25A", ja: "{日本|にほん}に{旅行|りょこう}するなら、{温泉|おんせん}があるところにしますか。ショッピングモールがあるところにしますか。", vi: "Nếu du lịch Nhật Bản, bạn sẽ chọn nơi có suối nước nóng hay nơi có trung tâm thương mại?" },
+          { id: "25A_4", ch: 25, sec: "25A", ja: "{日本|にほん}に{旅行|りょこう}するなら、ホテルは{高|たか}いところにしますか、{安|やす}いところにしますか。", vi: "Nếu du lịch Nhật Bản, bạn sẽ chọn khách sạn đắt hay khách sạn rẻ?" },
+          { id: "25A_5", ch: 25, sec: "25A", ja: "{将来|しょうらい}、いい{仕事|しごと}をしたいと{思|おも}いますか。{何|なに}かすることにしましたか。", vi: "Trong tương lai bạn có muốn làm công việc tốt không? Bạn đã quyết định làm gì chưa?" },
+          { id: "25A_6", ch: 25, sec: "25A", ja: "{痩|や}せたいと{思|おも}いましたか。どうしてそう{思|おも}ったんですか。{何|なに}かすることにしましたか。", vi: "Bạn đã từng nghĩ muốn gầy đi chưa? Tại sao lại nghĩ vậy? Bạn đã quyết định làm gì chưa?" },
+          { id: "25A_7", ch: 25, sec: "25A", ja: "{運動不足|うんどうぶそく}だと{思|おも}いましたか。どうして{思|おも}ったんですか。{何|なに}かすることにしましたか。", vi: "Bạn có nghĩ mình đang thiếu vận động không? Tại sao lại nghĩ vậy? Bạn đã quyết định làm gì chưa?" },
+          { id: "25A_8", ch: 25, sec: "25A", ja: "もっと{元気|げんき}になりたいと{思|おも}いますか。{何|なに}かすることにしましたか", vi: "Bạn có muốn khỏe mạnh hơn không? Bạn đã quyết định làm gì chưa?" },
+          { id: "25A_9", ch: 25, sec: "25A", ja: "{次|つぎ}の{授業|じゅぎょう}はどうなりますか。{休|やす}みになることになりましたか。", vi: "Buổi học tới sẽ thế nào? Đã quyết định là được nghỉ chưa?" },
+          { id: "25A_10", ch: 25, sec: "25A", ja: "{今年|ことし}のJLPTは、いつ{行|おこな}われることになりましたか。", vi: "Kỳ thi JLPT năm nay đã được quyết định tổ chức khi nào?" },
+          // --- 25B ---
+          { id: "25B_1", ch: 25, sec: "25B", ja: "もっと{日本語|にほんご}が{上手|じょうず}になりたいと{思|おも}っていますか。{何|なに}かするようにしていますか。", vi: "Bạn có muốn giỏi tiếng Nhật hơn không? Bạn có đang cố gắng làm gì không?" },
+          { id: "25B_2", ch: 25, sec: "25B", ja: "もっと{元気|げんき}になりたいと{思|おも}っていますか。{毎日|まいにち}{何|なに}を{食|た}べるようにしていますか。{何|なに}を{食|た}べないようにしていますか。", vi: "Bạn có muốn khỏe mạnh hơn không? Mỗi ngày bạn cố gắng ăn gì? Cố gắng không ăn gì?" },
+          { id: "25B_3", ch: 25, sec: "25B", ja: "{早|はや}く{寝|ね}られるようになりたいと{思|おも}っていますか。{何|なに}かするようにしていますか。", vi: "Bạn có muốn có thể ngủ sớm không? Bạn có đang cố gắng làm gì không?" },
+          { id: "25B_4", ch: 25, sec: "25B", ja: "{最近|さいきん}、できるようになったことはありますか。", vi: "Gần đây có việc gì bạn đã trở nên làm được không?" },
+          { id: "25B_5", ch: 25, sec: "25B", ja: "{日本語|にほんご}でニュースが{少|すこ}し{分|わ}かるようになりましたか。", vi: "Bạn đã có thể hiểu được một chút tin tức bằng tiếng Nhật chưa?" },
+          { id: "25B_6", ch: 25, sec: "25B", ja: "{漢字|かんじ}を{読|よ}むのは{前|まえ}より{上手|じょうず}になりましたか。", vi: "Việc đọc chữ Hán bạn đã giỏi hơn trước chưa?" },
+          { id: "25B_7", ch: 25, sec: "25B", ja: "{自転車|じてんしゃ}に{乗|の}れるようになったのは{何歳|なんさい}ごろですか。", vi: "Bạn biết đi xe đạp từ khoảng mấy tuổi?" },
+          { id: "25B_8", ch: 25, sec: "25B", ja: "どうやって{上手|じょうず}に{話|はな}せるようになりましたか。", vi: "Bạn đã làm thế nào để có thể nói giỏi?" },
+          { id: "25B_9", ch: 25, sec: "25B", ja: "{昔|むかし}はしていたけど、{今|いま}は{何|なに}をしなくなりましたか。", vi: "Việc gì ngày xưa bạn từng làm nhưng bây giờ không còn làm nữa?" },
+          { id: "25B_10", ch: 25, sec: "25B", ja: "{大人|おとな}になって、どんなことに{興味|きょうみ}がなくなりましたか。", vi: "Khi trở thành người lớn, bạn không còn hứng thú với điều gì nữa?" },
+          // --- 25C ---
+          { id: "25C_1", ch: 25, sec: "25C", ja: "{次|つぎ}の{会話授業|かいわじゅぎょう}はいつ{行|おこな}う{予定|よてい}ですか。", vi: "Buổi học hội thoại tới dự định tổ chức khi nào?" },
+          { id: "25C_2", ch: 25, sec: "25C", ja: "{将来|しょうらい}、ベトナムに{帰|かえ}って{住|す}みますか。どうしてですか。", vi: "Trong tương lai bạn có về Việt Nam sống không? Tại sao? (Gợi ý: Trả lời dùng ～つもりです)" },
+          { id: "25C_3", ch: 25, sec: "25C", ja: "いつN4の{試験|しけん}を{受|う}けますか。", vi: "Khi nào bạn sẽ thi N4? (Gợi ý: Trả lời dùng ～つもりです)" },
+          { id: "25C_4", ch: 25, sec: "25C", ja: "いつN3の{勉強|べんきょう}を{始|はじ}めますか。", vi: "Khi nào bạn sẽ bắt đầu học N3? (Gợi ý: Trả lời dùng ～つもりです)" },
+          { id: "25C_5", ch: 25, sec: "25C", ja: "{今度|こんど}の{連休|れんきゅう}、どこか{行|い}きますか。{食|た}べ{放題|ほうだい}で{食事|しょくじ}しますか。", vi: "Kỳ nghỉ dài sắp tới bạn có đi đâu không? Có đi ăn buffet không? (Gợi ý: Trả lời dùng ～つもりです)" },
+          { id: "25C_6", ch: 25, sec: "25C", ja: "{将来|しょうらい}、どんな{仕事|しごと}をしますか。", vi: "Trong tương lai bạn sẽ làm công việc gì? (Gợi ý: Trả lời dùng ～つもりです)" },
+          { id: "25C_7", ch: 25, sec: "25C", ja: "{今年|ことし}、お{父|とう}さんの{誕生日|たんじょうび}に、{何|なに}をあげますか。", vi: "Năm nay, vào sinh nhật bố, bạn sẽ tặng gì? (Gợi ý: Trả lời dùng ～Vようと思っています)" },
+          { id: "25C_8", ch: 25, sec: "25C", ja: "{明日|あした}/{今晩|こんばん}の{晩|ばん}ごはんは{何|なに}を{作|つく}ろうと{思|おも}っていますか。", vi: "Bữa tối ngày mai / tối nay bạn định nấu món gì?" },
+          { id: "25C_9", ch: 25, sec: "25C", ja: "{週末|しゅうまつ}は{何|なに}をしようと{思|おも}っていますか。", vi: "Cuối tuần bạn định làm gì?" },
+          { id: "25C_10", ch: 25, sec: "25C", ja: "ベトナムの{映画|えいが}を{見|み}ようと{思|おも}っているんですが、おすすめの{映画|えいが}はありますか。", vi: "Tôi định xem phim Việt Nam, bạn có phim nào gợi ý không?" },
+          // ===== CHƯƠNG 26 =====
+          // --- 26A ---
+          { id: "26A_1", ch: 26, sec: "26A", ja: "{女性|じょせい}が{夜|よる}に{一人|ひとり}で{歩|ある}いても{大丈夫|だいじょうぶ}だと{思|おも}いますか。", vi: "Bạn có nghĩ phụ nữ đi bộ một mình vào ban đêm là ổn không? (Gợi ý: Trả lời dùng ～Vたほうがいい)" },
+          { id: "26A_2", ch: 26, sec: "26A", ja: "{朝|あさ}ごはんを{食|た}べないで{学校|がっこう}へ{行|い}っても{大丈夫|だいじょうぶ}だと{思|おも}いますか。", vi: "Bạn có nghĩ không ăn sáng mà đi học là ổn không? (Gợi ý: Trả lời dùng ～Vたほうがいい)" },
+          { id: "26A_3", ch: 26, sec: "26A", ja: "{授業中|じゅぎょうちゅう}にメモを{取|と}らないで{聞|き}くだけでもいいと{思|おも}いますか。", vi: "Bạn có nghĩ trong giờ học không ghi chép mà chỉ nghe thôi cũng được không? (Gợi ý: Trả lời dùng ～Vたほうがいい)" },
+          { id: "26A_4", ch: 26, sec: "26A", ja: "{水|みず}をあまり{飲|の}まなくても{大丈夫|だいじょうぶ}だと{思|おも}いますか。", vi: "Bạn có nghĩ không uống nhiều nước cũng không sao không? (Gợi ý: Trả lời dùng ～Vたほうがいい)" },
+          { id: "26A_5", ch: 26, sec: "26A", ja: "{毎日|まいにち}お{菓子|かし}をたくさん{食|た}べても{大丈夫|だいじょうぶ}だと{思|おも}いますか。", vi: "Bạn có nghĩ mỗi ngày ăn nhiều bánh kẹo cũng không sao không? (Gợi ý: Trả lời dùng ～Vたほうがいい)" },
+          { id: "26A_6", ch: 26, sec: "26A", ja: "{宿題|しゅくだい}をしないで{学校|がっこう}へ{行|い}っても{大丈夫|だいじょうぶ}だと{思|おも}いますか。", vi: "Bạn có nghĩ không làm bài tập mà đến trường cũng không sao không? (Gợi ý: Trả lời dùng ～Vたほうがいい)" },
+          { id: "26A_7", ch: 26, sec: "26A", ja: "{昨日|きのう}は、{何|なに}をしましたか。", vi: "Hôm qua bạn đã làm gì? (Gợi ý: Trả lời dùng ～たり～たり)" },
+          { id: "26A_8", ch: 26, sec: "26A", ja: "{休|やす}みの{日|ひ}、{何|なに}をしたいですか。", vi: "Vào ngày nghỉ bạn muốn làm gì? (Gợi ý: Trả lời dùng ～たり～たり)" },
+          { id: "26A_9", ch: 26, sec: "26A", ja: "{子|こ}どものころ、{授業|じゅぎょう}がない{日|ひ}、よく{何|なに}をしたり、どこへ{行|い}ったりしましたか。", vi: "Hồi nhỏ, những ngày không có giờ học bạn hay làm gì, đi đâu?" },
+          { id: "26A_10", ch: 26, sec: "26A", ja: "{海外旅行|かいがいりょこう}に{行|い}ったことがありますか。その{旅行|りょこう}では、どんな{場所|ばしょ}を{見|み}たり、{何|なに}を{食|た}べたりしましたか。", vi: "Bạn đã từng đi du lịch nước ngoài chưa? Trong chuyến đi đó bạn đã tham quan những nơi nào, ăn những gì?" },
+          // --- 26B ---
+          { id: "26B_1", ch: 26, sec: "26B", ja: "{今日|きょう}は、もう{朝|あさ}ごはんを{食|た}べましたか。", vi: "Hôm nay bạn đã ăn sáng chưa? (Gợi ý: Trả lời dùng まだ～Vていません)" },
+          { id: "26B_2", ch: 26, sec: "26B", ja: "{今日|きょう}は、{料理|りょうり}はもうしましたか。{洗濯|せんたく}はもうしましたか。", vi: "Hôm nay bạn đã nấu ăn chưa? Đã giặt đồ chưa? (Gợi ý: Trả lời dùng まだ～Vていません)" },
+          { id: "26B_3", ch: 26, sec: "26B", ja: "{将来|しょうらい}の{仕事|しごと}はもう{決|き}めましたか。", vi: "Bạn đã quyết định công việc trong tương lai chưa? (Gợi ý: Trả lời dùng まだ～Vていません)" },
+          { id: "26B_4", ch: 26, sec: "26B", ja: "お{母|かあ}さん/お{父|とう}さんの{誕生日|たんじょうび}のプレゼントはもう{決|き}めましたか。", vi: "Bạn đã quyết định quà sinh nhật cho mẹ / bố chưa? (Gợi ý: Trả lời dùng まだ～Vていません)" },
+          { id: "26B_5", ch: 26, sec: "26B", ja: "{今度|こんど}の{連休|れんきゅう}の{予定|よてい}はもう{決|き}まりましたか。", vi: "Kế hoạch cho kỳ nghỉ dài sắp tới đã được quyết định chưa? (Gợi ý: Trả lời dùng まだ～Vていません)" },
+          { id: "26B_6", ch: 26, sec: "26B", ja: "もう{宿題|しゅくだい}をしましたか。", vi: "Bạn đã làm bài tập chưa? (Gợi ý: Trả lời dùng ～Vる / ～Ｖないところ)" },
+          { id: "26B_7", ch: 26, sec: "26B", ja: "{今日|きょう}の{授業|じゅぎょう}、{何|なに}かメモを{取|と}りましたか。", vi: "Buổi học hôm nay bạn có ghi chép gì không? (Gợi ý: Trả lời dùng ～Vる / ～Ｖないところ)" },
+          { id: "26B_8", ch: 26, sec: "26B", ja: "{今回|こんかい}のJLPTに{申|もう}し{込|こ}みましたか。", vi: "Bạn đã đăng ký kỳ thi JLPT lần này chưa? (Gợi ý: Trả lời dùng ～Vる / ～Ｖないところ)" },
+          { id: "26B_9", ch: 26, sec: "26B", ja: "{家|いえ}に{帰|かえ}ってから、シャワーを{浴|あ}びましたか。", vi: "Sau khi về nhà bạn đã tắm chưa? (Gợi ý: Trả lời dùng ～Vる / ～Ｖないところ)" },
+          { id: "26B_10", ch: 26, sec: "26B", ja: "{来週|らいしゅう}、{日本語|にほんご}の{作文|さくぶん}を{出|だ}さないといけません。{作文|さくぶん}のアイデアはもう{考|かんが}えましたか。", vi: "Tuần sau phải nộp bài viết (sakubun) tiếng Nhật. Bạn đã nghĩ ra ý tưởng cho bài viết chưa? (Gợi ý: Trả lời dùng ～Vる / ～Ｖないところ)" },
+          // ===== CHƯƠNG 27 =====
+          // --- 27A ---
+          { id: "27A_1", ch: 27, sec: "27A", ja: "{授業中|じゅぎょうちゅう}にスマホを{使|つか}ってもいいですか。", vi: "Trong giờ học có được dùng điện thoại không? (Gợi ý: Trả lời dùng ～てはいけない / だめ)" },
+          { id: "27A_2", ch: 27, sec: "27A", ja: "{人|ひと}の{話|はなし}を{聞|き}かないで、{自分|じぶん}のことだけ{話|はな}してもいいと{思|おも}いますか。", vi: "Bạn có nghĩ không nghe người khác nói mà chỉ nói chuyện của bản thân cũng được không? (Gợi ý: Trả lời dùng ～てはいけない / だめ)" },
+          { id: "27A_3", ch: 27, sec: "27A", ja: "ベトナムのスーパーでは、{飲|の}み{物|もの}は{払|はら}う{前|まえ}に、ラベルを{剥|は}がして、{飲|の}んでもいいですか。", vi: "Ở siêu thị Việt Nam, đồ uống chưa thanh toán mà bóc nhãn ra uống có được không? (Gợi ý: Trả lời dùng ～てはいけない / だめ)" },
+          { id: "27A_4", ch: 27, sec: "27A", ja: "バスの{中|なか}で{大声|おおごえ}で{電話|でんわ}しても{大丈夫|だいじょうぶ}ですか。", vi: "Nói chuyện điện thoại to tiếng trên xe buýt có sao không? (Gợi ý: Trả lời dùng ～てはいけない / だめ)" },
+          { id: "27A_5", ch: 27, sec: "27A", ja: "{授業|じゅぎょう}に{遅|おく}れても{大丈夫|だいじょうぶ}ですか。", vi: "Đi học muộn có sao không? (Gợi ý: Trả lời dùng ～てはいけない / だめ)" },
+          { id: "27A_6", ch: 27, sec: "27A", ja: "ベトナムではバイクに{乗|の}る{人|ひと}は、ヘルメットをかぶらなくてもいいですか。", vi: "Ở Việt Nam, người đi xe máy không đội mũ bảo hiểm cũng được à? (Gợi ý: Trả lời dùng ～なくてはいけない / だめ)" },
+          { id: "27A_7", ch: 27, sec: "27A", ja: "{料理|りょうり}の{前|まえ}に{手|て}を{洗|あら}わなくてもいいですか。", vi: "Trước khi nấu ăn không rửa tay cũng được à? (Gợi ý: Trả lời dùng ～なくてはいけない / だめ)" },
+          { id: "27A_8", ch: 27, sec: "27A", ja: "{出|で}かけるとき、{電気|でんき}を{消|け}さなくてもいいんですか。", vi: "Khi ra ngoài không tắt điện cũng được à? (Gợi ý: Trả lời dùng ～なくてはいけない / だめ)" },
+          { id: "27A_9", ch: 27, sec: "27A", ja: "{日本|にほん}では、{横断歩道|おうだんほどう}がないところを{渡|わた}ってもいいですか。", vi: "Ở Nhật, qua đường ở chỗ không có vạch sang đường có được không? (Gợi ý: Trả lời dùng ～なくてはいけない / だめ)" },
+          { id: "27A_10", ch: 27, sec: "27A", ja: "{学校|がっこう}/{会社|かいしゃ}のルールを{守|まも}らなくてもいいですか。", vi: "Không tuân thủ nội quy của trường / công ty cũng được à? (Gợi ý: Trả lời dùng ～なくてはいけない / だめ)" },
+          // --- 27B ---
+          { id: "27B_1", ch: 27, sec: "27B", ja: "{親|おや}や{友達|ともだち}の{誕生日|たんじょうび}を{忘|わす}れたことがありますか。", vi: "Bạn đã từng quên sinh nhật của bố mẹ hay bạn bè chưa? (Gợi ý: Trả lời dùng ～てしまった)" },
+          { id: "27B_2", ch: 27, sec: "27B", ja: "{知|し}らないところで{道|みち}に{迷|まよ}ったことがありますか。", vi: "Bạn đã từng bị lạc đường ở nơi không quen chưa? (Gợi ý: Trả lời dùng ～てしまった)" },
+          { id: "27B_3", ch: 27, sec: "27B", ja: "{人|ひと}の{前|まえ}で{恥|は}ずかしくて{話|はな}せなかったことがありますか。", vi: "Bạn đã từng xấu hổ đến mức không nói được trước mặt người khác chưa? (Gợi ý: Trả lời dùng ～てしまった)" },
+          { id: "27B_4", ch: 27, sec: "27B", ja: "お{酒|さけ}やビールを{飲|の}みすぎたことがありますか。", vi: "Bạn đã từng uống quá nhiều rượu bia chưa? (Gợi ý: Trả lời dùng ～てしまった)" },
+          { id: "27B_5", ch: 27, sec: "27B", ja: "{誰|だれ}かに{言|い}ってはいけないことを{言|い}ってしまったことがありますか。", vi: "Bạn đã từng lỡ nói với ai đó điều không được nói chưa? (Gợi ý: Trả lời dùng ～てしまった)" },
+          { id: "27B_6", ch: 27, sec: "27B", ja: "{友達|ともだち}との{約束|やくそく}をすっかり{忘|わす}れてしまったことがありますか。", vi: "Bạn đã từng quên béng lời hẹn với bạn bè chưa? (Gợi ý: Trả lời dùng ～てしまった)" },
+          { id: "27B_7", ch: 27, sec: "27B", ja: "{財布|さいふ}をどこかに{落|お}としたことがありますか。", vi: "Bạn đã từng đánh rơi ví ở đâu đó chưa? (Gợi ý: Trả lời dùng ～てしまった)" },
+          { id: "27B_8", ch: 27, sec: "27B", ja: "{高|たか}いものを{壊|こわ}したことがありますか。", vi: "Bạn đã từng làm hỏng đồ đắt tiền chưa? (Gợi ý: Trả lời dùng ～てしまった)" },
+          { id: "27B_9", ch: 27, sec: "27B", ja: "{勉強|べんきょう}した{漢字|かんじ}を{全部|ぜんぶ}{覚|おぼ}えてしまいましたか。", vi: "Bạn đã nhớ hết (thuộc hết) chữ Hán đã học chưa? (Gợi ý: Trả lời dùng ～てしまった)" },
+          { id: "27B_10", ch: 27, sec: "27B", ja: "{今日|きょう}の{授業|じゅぎょう}の{前|まえ}に{宿題|しゅくだい}をやりましたか。", vi: "Trước buổi học hôm nay bạn đã làm bài tập chưa? (Gợi ý: Trả lời dùng ～てしまった)" },
+          // --- 27C ---
+          { id: "27C_1", ch: 27, sec: "27C", ja: "{授業|じゅぎょう}の{前|まえ}に、{何|なに}をしておかないといけませんか。", vi: "Trước giờ học phải làm sẵn gì?" },
+          { id: "27C_2", ch: 27, sec: "27C", ja: "{旅行|りょこう}の{前|まえ}に、{何|なに}か{準備|じゅんび}をしておかないといけませんか。", vi: "Trước khi đi du lịch có phải chuẩn bị sẵn gì không?" },
+          { id: "27C_3", ch: 27, sec: "27C", ja: "{食材|しょくざい}を{使|つか}う{前|まえ}に、{何|なに}をしておかないといけませんか。", vi: "Trước khi dùng nguyên liệu nấu ăn phải làm sẵn gì?" },
+          { id: "27C_4", ch: 27, sec: "27C", ja: "{車|くるま}に{酔|よ}いやすい{人|ひと}は、{乗|の}る{前|まえ}に{何|なに}をしておかないといけませんか。", vi: "Người dễ say xe thì trước khi lên xe phải làm sẵn gì?" },
+          { id: "27C_5", ch: 27, sec: "27C", ja: "パーティー{中|ちゅう}に、コンビニに{行|い}ってきたことがありますか。どうしてですか。", vi: "Bạn đã từng tranh thủ chạy ra cửa hàng tiện lợi trong lúc đang dự tiệc chưa? Tại sao?" },
+          { id: "27C_6", ch: 27, sec: "27C", ja: "{体調|たいちょう}が{悪|わる}くなって、{薬|くすり}を{買|か}いに{行|い}ってきたことがありますか。", vi: "Bạn đã từng bị mệt trong người rồi đi mua thuốc (rồi quay lại) chưa?" },
+          { id: "27C_7", ch: 27, sec: "27C", ja: "{試験中|しけんちゅう}に、トイレに{行|い}ってきたことがありますか。", vi: "Bạn đã từng đi vệ sinh trong lúc đang thi chưa?" },
+          { id: "27C_8", ch: 27, sec: "27C", ja: "{最近|さいきん}、{天気|てんき}はどうですか。{気温|きおん}が{上|あ}がってきましたか。{下|さ}がってきましたか。", vi: "Dạo này thời tiết thế nào? Nhiệt độ đang tăng lên hay đang giảm xuống?" },
+          { id: "27C_9", ch: 27, sec: "27C", ja: "{今|いま}まで、{船|ふね}が{離|はな}れていくのを{見|み}たことがありますか。いつですか。", vi: "Từ trước đến giờ, bạn đã từng nhìn thấy con tàu rời xa dần chưa? Khi nào?" },
+          { id: "27C_10", ch: 27, sec: "27C", ja: "{私|わたし}たちの{生活|せいかつ}は、これからもっと{便利|べんり}になっていくと{思|おも}いますか。どうしてですか。", vi: "Bạn có nghĩ cuộc sống của chúng ta từ nay sẽ ngày càng tiện lợi hơn không? Tại sao?" },
+          // ===== CHƯƠNG 28 =====
+          // --- 28A ---
+          { id: "28A_1", ch: 28, sec: "28A", ja: "{子供|こども}のころ、{親|おや}が{何|なに}か{勉強|べんきょう}させましたか。それは{何|なん}ですか。", vi: "Hồi nhỏ, bố mẹ có bắt bạn học gì không? Đó là gì?" },
+          { id: "28A_2", ch: 28, sec: "28A", ja: "{子供|こども}のころ、{親|おや}が{何|なに}か{食|た}べさせましたか。それは{何|なん}ですか。", vi: "Hồi nhỏ, bố mẹ có bắt bạn ăn gì không? Đó là gì?" },
+          { id: "28A_3", ch: 28, sec: "28A", ja: "{子供|こども}のころ、{親|おや}が{早|はや}く{寝|ね}させましたか。{何時|なんじ}に{寝|ね}させましたか。", vi: "Hồi nhỏ, bố mẹ có bắt bạn ngủ sớm không? Bắt ngủ lúc mấy giờ?" },
+          { id: "28A_4", ch: 28, sec: "28A", ja: "{初|はじ}めて{親|おや}を{悲|かな}しませたのは、いつごろですか。", vi: "Lần đầu tiên bạn làm bố mẹ buồn là khoảng khi nào?" },
+          { id: "28A_5", ch: 28, sec: "28A", ja: "{親|おや}が{子|こ}どもに{自分|じぶん}でお{弁当|べんとう}を{作|つく}らせたことがありますか。どうしてそう{思|おも}いますか。", vi: "Bố mẹ đã từng bắt con tự làm cơm hộp chưa? Tại sao bạn nghĩ vậy?" },
+          { id: "28A_6", ch: 28, sec: "28A", ja: "{小|ちい}さい{子|こ}どもに、スマホを{使|つか}わせないほうがいいと{思|おも}いますか。どうしてそう{思|おも}いますか。", vi: "Bạn có nghĩ không nên cho trẻ nhỏ dùng điện thoại không? Tại sao bạn nghĩ vậy?" },
+          { id: "28A_7", ch: 28, sec: "28A", ja: "{学校|がっこう}まで{自分|じぶん}で{歩|ある}いて{行|い}かせたほうがいいと{思|おも}いますか。{送|おく}ってあげたほうがいいですか。", vi: "Bạn nghĩ nên để trẻ tự đi bộ đến trường hay nên đưa đón?" },
+          { id: "28A_8", ch: 28, sec: "28A", ja: "{毎日|まいにち}{少|すこ}しでも{読書|どくしょ}をさせたほうがいいと{思|おも}いますか。どうしてそう{思|おも}いますか。", vi: "Bạn có nghĩ nên cho trẻ đọc sách mỗi ngày dù chỉ một chút không? Tại sao bạn nghĩ vậy?" },
+          { id: "28A_9", ch: 28, sec: "28A", ja: "{子供|こども}を{自転車|じてんしゃ}で{遠|とお}くまで{行|い}かせたほうがいいと{思|おも}いますか。どうしてそう{思|おも}いますか。", vi: "Bạn có nghĩ nên để trẻ đi xe đạp đi xa không? Tại sao bạn nghĩ vậy?" },
+          { id: "28A_10", ch: 28, sec: "28A", ja: "{子|こ}どもに{自由|じゆう}に{選|えら}ばせるのと、{親|おや}が{決|き}めるのと、どちらがいいと{思|おも}いますか。", vi: "Để trẻ tự do lựa chọn và để bố mẹ quyết định, bạn nghĩ cách nào tốt hơn?" },
+          // --- 28B ---
+          { id: "28B_1", ch: 28, sec: "28B", ja: "{学生|がくせい}のころ、{何|なに}を{一番|いちばん}たくさん{勉強|べんきょう}させられましたか。", vi: "Hồi đi học, bạn bị bắt học môn gì nhiều nhất?" },
+          { id: "28B_2", ch: 28, sec: "28B", ja: "{子供|こども}のころ、{家|いえ}でどんなことを{手伝|てつだ}わせられましたか。", vi: "Hồi nhỏ, bạn bị bắt phụ giúp những việc gì ở nhà?" },
+          { id: "28B_3", ch: 28, sec: "28B", ja: "{昔|むかし}、{嫌|きら}いな{食|た}べ{物|もの}を{無理|むり}に{食|た}べさせられたことがありますか。それは{何|なん}ですか。", vi: "Ngày xưa bạn đã từng bị ép ăn món mình ghét chưa? Đó là món gì?" },
+          { id: "28B_4", ch: 28, sec: "28B", ja: "{友達|ともだち}に{何|なに}かやりたくないことをさせられたことがありますか。それは{何|なん}でしたか。", vi: "Bạn đã từng bị bạn bè bắt làm việc gì mình không muốn chưa? Đó là việc gì?" },
+          { id: "28B_5", ch: 28, sec: "28B", ja: "{先生|せんせい}に{早退|そうたい}させてもらったことがありますか。どうして{早退|そうたい}しましたか。", vi: "Bạn đã từng được thầy/cô cho về sớm chưa? Tại sao bạn về sớm?" },
+          { id: "28B_6", ch: 28, sec: "28B", ja: "いつごろから{親|おや}に{一人|ひとり}{暮|ぐ}らしをさせてもらえるようになりましたか。いつごろから{親|おや}に{一人|ひとり}{暮|ぐ}らしをさせてもらえるようになると{思|おも}いますか。", vi: "Từ khoảng khi nào bạn được bố mẹ cho ở riêng một mình? (Bạn nghĩ từ khi nào bố mẹ sẽ cho bạn ở riêng?)" },
+          { id: "28B_7", ch: 28, sec: "28B", ja: "いつごろから{夜|よる}{遅|おそ}くまで{出|で}かけさせてもらえるようになりましたか。", vi: "Từ khoảng khi nào bạn được cho phép đi chơi đến khuya?" },
+          { id: "28B_8", ch: 28, sec: "28B", ja: "{子供|こども}のころ、サッカーの{試合|しあい}に{連|つ}れて{行|い}かせてもらったことがありますか。", vi: "Hồi nhỏ bạn đã từng được dẫn đi xem trận đấu bóng đá chưa?" },
+          { id: "28B_9", ch: 28, sec: "28B", ja: "{子供|こども}のころ、{何|なに}か{学校|がっこう}のイベントに{参加|さんか}させてもらったことがありますか。", vi: "Hồi nhỏ bạn đã từng được cho tham gia sự kiện nào của trường chưa?" },
+          { id: "28B_10", ch: 28, sec: "28B", ja: "いつごろからバイクに{乗|の}らせてもらえるようになりましたか。", vi: "Từ khoảng khi nào bạn được cho phép đi xe máy?" },
+          // ===== CHƯƠNG 29 =====
+          // --- 29A ---
+          { id: "29A_1", ch: 29, sec: "29A", ja: "もし～さんが{先生|せんせい}に{意見|いけん}を{言|い}わせてもらいたいときは、{何|なん}と{言|い}えばいいですか。", vi: "Nếu ～ muốn xin phép được nói ý kiến với thầy/cô thì nên nói thế nào? (Gợi ý: Trả lời dùng ～させていただけませんか)" },
+          { id: "29A_2", ch: 29, sec: "29A", ja: "もし{授業中|じゅぎょうちゅう}にトイレに{行|い}かせてもらいたいときは、どう{言|い}えばいいですか。", vi: "Nếu trong giờ học muốn xin phép đi vệ sinh thì nên nói thế nào? (Gợi ý: Trả lời dùng ～させていただけませんか)" },
+          { id: "29A_3", ch: 29, sec: "29A", ja: "もし{先|さき}に{帰|かえ}らせてもらいたいときは、どう{言|い}えばいいですか。", vi: "Nếu muốn xin phép về trước thì nên nói thế nào? (Gợi ý: Trả lời dùng ～させていただけませんか)" },
+          { id: "29A_4", ch: 29, sec: "29A", ja: "もし{先生|せんせい}に{質問|しつもん}させてもらいたいときは、どう{言|い}えばいいですか。", vi: "Nếu muốn xin phép được hỏi thầy/cô thì nên nói thế nào? (Gợi ý: Trả lời dùng ～させていただけませんか)" },
+          { id: "29A_5", ch: 29, sec: "29A", ja: "{朝|あさ}ごはんを{食|た}べましたか。{何|なに}を{食|た}べましたか。", vi: "Bạn đã ăn sáng chưa? Đã ăn gì? (Gợi ý: Trả lời dùng おVます / ごN ～します)" },
+          { id: "29A_6", ch: 29, sec: "29A", ja: "{毎晩|まいばん}{何時|なんじ}ごろ{寝|ね}ますか。{寝|ね}る{前|まえ}に{何|なに}をしますか。{何時間|なんじかん}くらい{寝|ね}ますか。", vi: "Mỗi tối bạn ngủ lúc khoảng mấy giờ? Trước khi ngủ bạn làm gì? Bạn ngủ khoảng mấy tiếng? (Gợi ý: Trả lời dùng おVます / ごN ～します)" },
+          { id: "29A_7", ch: 29, sec: "29A", ja: "いつも{何時|なんじ}ごろ{会社|かいしゃ}/{学校|がっこう}に{来|き}ますか。{何|なん}で{行|い}きますか。{行|い}く{前|まえ}に、{何|なに}をしますか。", vi: "Bạn thường đến công ty / trường lúc khoảng mấy giờ? Đi bằng gì? Trước khi đi bạn làm gì? (Gợi ý: Trả lời dùng おVます / ごN ～します)" },
+          { id: "29A_8", ch: 29, sec: "29A", ja: "{本|ほん}はよく{読|よ}みますか。どんな{本|ほん}を{読|よ}みますか。{一年|いちねん}に{何冊|なんさつ}くらい{読|よ}めますか。", vi: "Bạn có hay đọc sách không? Bạn đọc loại sách gì? Một năm bạn đọc được khoảng mấy cuốn? (Gợi ý: Trả lời dùng おVます / ごN ～します)" },
+          { id: "29A_9", ch: 29, sec: "29A", ja: "{毎日|まいにち}{漢字|かんじ}は{練習|れんしゅう}しますか。どうやって{練習|れんしゅう}しますか。", vi: "Mỗi ngày bạn có luyện chữ Hán không? Luyện như thế nào? (Gợi ý: Trả lời dùng おVます / ごN ～します)" },
+          { id: "29A_10", ch: 29, sec: "29A", ja: "よく{旅行|りょこう}に{行|い}きますか。{最近|さいきん}、どこへ{旅行|りょこう}に{行|い}きましたか。", vi: "Bạn có hay đi du lịch không? Gần đây bạn đã đi du lịch ở đâu? (Gợi ý: Trả lời dùng おVます / ごN ～します)" },
+          // --- 29B ---
+          { id: "29B_1", ch: 29, sec: "29B", ja: "{今|いま}までどのくらい{日本語|にほんご}をご{勉強|べんきょう}になりましたか。なぜ{日本語|にほんご}をご{勉強|べんきょう}になりましたか。", vi: "(Kính ngữ) Từ trước đến nay anh/chị đã học tiếng Nhật được bao lâu? Tại sao anh/chị học tiếng Nhật? (Gợi ý: Trả lời dùng おVます / ごN ～します)" },
+          { id: "29B_2", ch: 29, sec: "29B", ja: "{朝|あさ}ごはんをお{食|た}べになりましたか。{何|なに}をお{食|た}べになりましたか。", vi: "(Kính ngữ) Anh/chị đã dùng bữa sáng chưa? Anh/chị đã dùng món gì? (Gợi ý: Trả lời dùng おVます / ごN ～します)" },
+          { id: "29B_3", ch: 29, sec: "29B", ja: "{本|ほん}はよくお{読|よ}みになりますか。どんな{本|ほん}をお{読|よ}みになりますか。{一年|いちねん}に{何冊|なんさつ}くらいお{読|よ}みになれますか。", vi: "(Kính ngữ) Anh/chị có hay đọc sách không? Anh/chị đọc loại sách gì? Một năm anh/chị đọc được khoảng mấy cuốn? (Gợi ý: Trả lời dùng おVます / ごN ～します)" },
+          { id: "29B_4", ch: 29, sec: "29B", ja: "{毎日|まいにち}{漢字|かんじ}はご{練習|れんしゅう}になりますか。どうやってご{練習|れんしゅう}になりますか。", vi: "(Kính ngữ) Mỗi ngày anh/chị có luyện chữ Hán không? Anh/chị luyện như thế nào? (Gợi ý: Trả lời dùng おVます / ごN ～します)" },
+          { id: "29B_5", ch: 29, sec: "29B", ja: "{休|やす}みの{日|ひ}、よく{何|なに}をおやりになりますか。", vi: "(Kính ngữ) Vào ngày nghỉ anh/chị thường làm gì? (Gợi ý: Trả lời dùng おVます / ごN ～します)" },
+          { id: "29B_6", ch: 29, sec: "29B", ja: "{服|ふく}はお{買|か}いになる{前|まえ}にご{試着|しちゃく}になりますか。", vi: "(Kính ngữ) Trước khi mua quần áo anh/chị có mặc thử không? (Gợi ý: Trả lời dùng おVます / ごN ～します)" },
+          { id: "29B_7", ch: 29, sec: "29B", ja: "mac bookはお{使|つか}いになったことがありますか。", vi: "(Kính ngữ) Anh/chị đã từng dùng MacBook chưa? (Gợi ý: Trả lời dùng おVます / ごN ～します)" },
+          { id: "29B_8", ch: 29, sec: "29B", ja: "{今|いま}、どんな{飲|の}み{物|もの}をお{飲|の}みになりたいですか。", vi: "(Kính ngữ) Bây giờ anh/chị muốn uống loại đồ uống gì? (Gợi ý: Trả lời dùng おVます / ごN ～します)" },
+          { id: "29B_9", ch: 29, sec: "29B", ja: "もし～さんが{先生|せんせい}にDŨNG MORIアプリの{使|つか}い{方|かた}を{教|おし}えてもらいたいときは、どう{言|い}えばいいですか。", vi: "Nếu ～ muốn nhờ thầy/cô chỉ cách dùng app Dũng Mori thì nên nói thế nào? (Gợi ý: Trả lời dùng おVます / ごN ～します)" },
+          { id: "29B_10", ch: 29, sec: "29B", ja: "もし～さんが{先生|せんせい}に{来週|らいしゅう}のパーティーに{参加|さんか}してもらいたいときは、どう{言|い}えばいいですか。", vi: "Nếu ～ muốn mời thầy/cô tham gia bữa tiệc tuần sau thì nên nói thế nào? (Gợi ý: Trả lời dùng おVます / ごN ～します)" },
+          // ===== CHƯƠNG 30 =====
+          // --- 30A ---
+          { id: "30A_1", ch: 30, sec: "30A", ja: "{雨|あめ}のとき、どうやって{学校|がっこう}/{会社|かいしゃ}へ{行|い}きますか。", vi: "Khi trời mưa bạn đi học / đi làm bằng cách nào?" },
+          { id: "30A_2", ch: 30, sec: "30A", ja: "{高校生|こうこうせい}のとき、{週末|しゅうまつ}よく{行|い}ったところはどこですか。", vi: "Hồi học cấp 3, cuối tuần bạn hay đi đâu?" },
+          { id: "30A_3", ch: 30, sec: "30A", ja: "{小学生|しょうがくせい}のとき、よく{一人|ひとり}で{学校|がっこう}へ{行|い}きましたか。", vi: "Hồi tiểu học, bạn có hay đi học một mình không?" },
+          { id: "30A_4", ch: 30, sec: "30A", ja: "{最近|さいきん}、{友|とも}だちにプレゼントをあげましたか。プレゼントをあげるとき、{何|なに}を{選|えら}びましたか。", vi: "Gần đây bạn có tặng quà cho bạn bè không? Khi tặng quà bạn đã chọn gì?" },
+          { id: "30A_5", ch: 30, sec: "30A", ja: "{外国|がいこく}に{行|い}くとき、{何|なに}を{持|も}っていきますか。", vi: "Khi đi nước ngoài bạn mang theo những gì?" },
+          { id: "30A_6", ch: 30, sec: "30A", ja: "{何|なに}か{失敗|しっぱい}したことがありますか。{失敗|しっぱい}したとき、だれが{助|たす}けてくれましたか。", vi: "Bạn đã từng thất bại việc gì chưa? Khi thất bại, ai đã giúp đỡ bạn?" },
+          { id: "30A_7", ch: 30, sec: "30A", ja: "{最近|さいきん}、{何|なに}かプレゼントをもらいましたか。そのプレゼントをもらったとき、どう{思|おも}いましたか。", vi: "Gần đây bạn có được tặng quà gì không? Khi nhận món quà đó bạn đã nghĩ gì?" },
+          { id: "30A_8", ch: 30, sec: "30A", ja: "{朝|あさ}ごはんを{食|た}べないとき、どんな{気分|きぶん}になりますか。", vi: "Khi không ăn sáng bạn cảm thấy thế nào?" },
+          { id: "30A_9", ch: 30, sec: "30A", ja: "{宿題|しゅくだい}をしないとき、{先生|せんせい}に{何|なに}か{言|い}われますか。", vi: "Khi không làm bài tập, bạn có bị thầy/cô nói gì không?" },
+          { id: "30A_10", ch: 30, sec: "30A", ja: "ひまなとき、どこへ{行|い}きたいですか。", vi: "Khi rảnh rỗi bạn muốn đi đâu?" },
+          // --- 30B ---
+          { id: "30B_1", ch: 30, sec: "30B", ja: "{夏休|なつやす}みの{間|あいだ}、どこへ{行|い}きましたか/どこへ{行|い}きますか。", vi: "Trong suốt kỳ nghỉ hè bạn đã đi đâu / sẽ đi đâu?" },
+          { id: "30B_2", ch: 30, sec: "30B", ja: "だれか{待|ま}っている{間|あいだ}、よく{何|なに}をしますか。", vi: "Trong lúc chờ ai đó bạn thường làm gì?" },
+          { id: "30B_3", ch: 30, sec: "30B", ja: "{子供|こども}のとき、{親|おや}がいない{間|あいだ}、よくどんなことをしましたか。", vi: "Hồi nhỏ, trong lúc bố mẹ vắng nhà bạn hay làm gì?" },
+          { id: "30B_4", ch: 30, sec: "30B", ja: "{電車|でんしゃ}に{乗|の}っている{間|あいだ}、よく{何|なに}をしますか。", vi: "Trong lúc đi tàu điện bạn thường làm gì?" },
+          { id: "30B_5", ch: 30, sec: "30B", ja: "{授業|じゅぎょう}の{間|あいだ}に、{何|なに}か{食|た}べたことがありますか。", vi: "Bạn đã từng ăn gì đó trong giờ học chưa?" },
+          { id: "30B_6", ch: 30, sec: "30B", ja: "{旅行|りょこう}の{間|あいだ}に、{財布|さいふ}を{落|お}としたことがありますか。", vi: "Bạn đã từng đánh rơi ví trong chuyến du lịch chưa?" },
+          { id: "30B_7", ch: 30, sec: "30B", ja: "{家|いえ}に{帰|かえ}るまで、どのくらい{時間|じかん}がかかりますか。", vi: "Từ đây về đến nhà mất khoảng bao lâu?" },
+          { id: "30B_8", ch: 30, sec: "30B", ja: "{毎晩|まいばん}{寝|ね}るまで、よく{何|なに}をしますか。", vi: "Mỗi tối cho đến lúc đi ngủ bạn thường làm gì?" },
+          { id: "30B_9", ch: 30, sec: "30B", ja: "{先生|せんせい}が{入|はい}るまでに、{何|なに}を{準備|じゅんび}しておきますか。", vi: "Trước khi thầy/cô vào lớp bạn chuẩn bị sẵn những gì?" },
+          { id: "30B_10", ch: 30, sec: "30B", ja: "{授業|じゅぎょう}が{終|お}わるまで、{何|なに}をがんばりたいですか。", vi: "Cho đến khi kết thúc khóa học bạn muốn cố gắng điều gì?" },
+          // --- 30C ---
+          { id: "30C_1", ch: 30, sec: "30C", ja: "{今年|ことし}/{来年|らいねん}の{夏休|なつやす}み、{日本|にほん}に{行|い}くかどうか、もう{決|き}めましたか。", vi: "Bạn đã quyết định có đi Nhật vào kỳ nghỉ hè năm nay / năm sau hay không chưa?" },
+          { id: "30C_2", ch: 30, sec: "30C", ja: "{日本語|にほんご}の{勉強|べんきょう}を{続|つづ}けるかどうか、もう{決|き}めましたか。", vi: "Bạn đã quyết định có tiếp tục học tiếng Nhật hay không chưa?" },
+          { id: "30C_3", ch: 30, sec: "30C", ja: "JLPTに{合格|ごうかく}できるかどうか、{不安|ふあん}ですか。", vi: "Bạn có lo lắng không biết có đỗ được JLPT hay không không?" },
+          { id: "30C_4", ch: 30, sec: "30C", ja: "{明日|あした}のテストがあるかどうか、{知|し}っていますか。", vi: "Bạn có biết ngày mai có bài kiểm tra hay không không?" },
+          { id: "30C_5", ch: 30, sec: "30C", ja: "いつも{映画|えいが}を{見|み}に{行|い}く{前|まえ}に、その{映画|えいが}がおもしろいかどうか、だれに{聞|き}きますか。", vi: "Trước khi đi xem phim, bạn thường hỏi ai xem phim đó có hay hay không?" },
+          { id: "30C_6", ch: 30, sec: "30C", ja: "パソコンがまだ{使|つか}えるかどうか、どうすれば{分|わ}かりますか。", vi: "Làm thế nào để biết máy tính còn dùng được hay không?" },
+          { id: "30C_7", ch: 30, sec: "30C", ja: "{昨日|きのう}の{夜|よる}、{何|なに}を{食|た}べたか、{覚|おぼ}えていますか。", vi: "Bạn có nhớ tối qua đã ăn gì không?" },
+          { id: "30C_8", ch: 30, sec: "30C", ja: "{今朝|けさ}、どこで{朝|あさ}ごはんを{食|た}べたか、{覚|おぼ}えていますか。", vi: "Bạn có nhớ sáng nay đã ăn sáng ở đâu không?" },
+          { id: "30C_9", ch: 30, sec: "30C", ja: "{最後|さいご}に{映画館|えいがかん}に{行|い}ったのはいつか、{思|おも}い{出|だ}してみましたか。", vi: "Bạn đã thử nhớ lại lần cuối đi rạp chiếu phim là khi nào chưa?" },
+          { id: "30C_10", ch: 30, sec: "30C", ja: "{先生|せんせい}がどこに{住|す}んでいるか、{聞|き}いてみましたか。", vi: "Bạn đã thử hỏi xem thầy/cô sống ở đâu chưa?" },
+          // ===== CHƯƠNG 31 =====
+          // --- 31A ---
+          { id: "31A_1", ch: 31, sec: "31A", ja: "どうしてマスクをするんですか。", vi: "Tại sao bạn đeo khẩu trang vậy?" },
+          { id: "31A_2", ch: 31, sec: "31A", ja: "どうして{朝|あさ}ごはんを{食|た}べないんですか。/どうして{朝|あさ}ごはんを{食|た}べるんですか。", vi: "Tại sao bạn không ăn sáng vậy? / Tại sao bạn ăn sáng vậy?" },
+          { id: "31A_3", ch: 31, sec: "31A", ja: "どうして{運動|うんどう}を{続|つづ}けているんですか。", vi: "Tại sao bạn duy trì việc tập thể dục vậy?" },
+          { id: "31A_4", ch: 31, sec: "31A", ja: "どうして{水|みず}をたくさん{飲|の}むんですか。", vi: "Tại sao bạn uống nhiều nước vậy?" },
+          { id: "31A_5", ch: 31, sec: "31A", ja: "どうしてこのクラスを{選|えら}んだんですか。", vi: "Tại sao bạn chọn lớp này vậy?" },
+          { id: "31A_6", ch: 31, sec: "31A", ja: "たくさん{勉強|べんきょう}したのに、テストの{点数|てんすう}が{悪|わる}かったことがありますか。", vi: "Bạn đã từng học rất nhiều mà điểm kiểm tra vẫn thấp chưa?" },
+          { id: "31A_7", ch: 31, sec: "31A", ja: "{時間|じかん}に{間|ま}に{合|あ}うように{急|いそ}いだのに、{遅|おく}れてしまったことがありますか。", vi: "Bạn đã từng vội vàng cho kịp giờ mà vẫn bị muộn chưa?" },
+          { id: "31A_8", ch: 31, sec: "31A", ja: "{宿題|しゅくだい}を{提出|ていしゅつ}したのに、「{出|だ}していない」と{言|い}われたことがありますか。", vi: "Bạn đã từng nộp bài tập rồi mà vẫn bị nói là \"chưa nộp\" chưa?" },
+          { id: "31A_9", ch: 31, sec: "31A", ja: "{朝|あさ}ごはんを{食|た}べたのに、お{腹|なか}がすいたことがありますか。", vi: "Bạn đã từng ăn sáng rồi mà vẫn thấy đói chưa?" },
+          { id: "31A_10", ch: 31, sec: "31A", ja: "{安|やす}いと{思|おも}って{買|か}ったのに、すぐ{壊|こわ}れてしまったことがありますか。", vi: "Bạn đã từng mua đồ vì nghĩ là rẻ mà nó bị hỏng ngay chưa?" },
+          // --- 31B ---
+          { id: "31B_1", ch: 31, sec: "31B", ja: "どんなに{寒|さむ}くても、{運動|うんどう}しますか。", vi: "Dù trời có lạnh đến đâu bạn vẫn tập thể dục chứ?" },
+          { id: "31B_2", ch: 31, sec: "31B", ja: "お{金|かね}がなくても、{日本|にほん}に{行|い}きたいと{思|おも}いますか。", vi: "Dù không có tiền bạn vẫn muốn đi Nhật chứ?" },
+          { id: "31B_3", ch: 31, sec: "31B", ja: "{眠|ねむ}くても、{夜|よる}{遅|おそ}くまで{勉強|べんきょう}したことがありますか。", vi: "Bạn đã từng dù buồn ngủ vẫn học đến khuya chưa?" },
+          { id: "31B_4", ch: 31, sec: "31B", ja: "{疲|つか}れていても、{家|いえ}に{帰|かえ}ったら{料理|りょうり}を{作|つく}りますか。", vi: "Dù mệt, về đến nhà bạn vẫn nấu ăn chứ?" },
+          { id: "31B_5", ch: 31, sec: "31B", ja: "だれに{何|なに}を{言|い}われても、{自分|じぶん}の{意見|いけん}を{変|か}えたくないことがありますか。", vi: "Có điều gì mà dù ai nói gì bạn cũng không muốn thay đổi ý kiến của mình không?" },
+          { id: "31B_6", ch: 31, sec: "31B", ja: "{熱|ねつ}があっても、{学校|がっこう}に{行|い}ったことがありますか。", vi: "Bạn đã từng dù bị sốt vẫn đi học chưa?" },
+          { id: "31B_7", ch: 31, sec: "31B", ja: "{寝坊|ねぼう}しても、{授業|じゅぎょう}に{間|ま}に{合|あ}ったことがありますか。", vi: "Bạn đã từng dù ngủ quên vẫn kịp giờ học chưa?" },
+          { id: "31B_8", ch: 31, sec: "31B", ja: "{寝坊|ねぼう}しても、{授業|じゅぎょう}に{間|ま}に{合|あ}ったことがありますか。", vi: "Bạn đã từng dù ngủ quên vẫn kịp giờ học chưa?" },
+          { id: "31B_9", ch: 31, sec: "31B", ja: "{道|みち}が{分|わ}からなくても、{一人|ひとり}で{遠|とお}くへ{行|い}ったことがありますか。", vi: "Bạn đã từng dù không biết đường vẫn đi xa một mình chưa?" },
+          { id: "31B_10", ch: 31, sec: "31B", ja: "{時間|じかん}がなくても、{朝|あさ}ごはんを{作|つく}ったことがありますか。", vi: "Bạn đã từng dù không có thời gian vẫn nấu bữa sáng chưa?" },
+          // ===== CHƯƠNG 32 =====
+          // --- 32A ---
+          { id: "32A_1", ch: 32, sec: "32A", ja: "ベトナムのどこへ{行|い}ったら、きれいな{海|うみ}が{見|み}られますか。", vi: "Đi đến đâu ở Việt Nam thì có thể ngắm biển đẹp?" },
+          { id: "32A_2", ch: 32, sec: "32A", ja: "いつ{日本|にほん}へ{行|い}ったら、{花火大会|はなびたいかい}が{見|み}られますか。", vi: "Đi Nhật vào lúc nào thì có thể xem lễ hội pháo hoa?" },
+          { id: "32A_3", ch: 32, sec: "32A", ja: "{何|なに}を{食|た}べたら、もっと{元気|げんき}になりますか。", vi: "Ăn gì thì sẽ khỏe mạnh hơn?" },
+          { id: "32A_4", ch: 32, sec: "32A", ja: "どのアプリを{使|つか}ったら、{日本語|にほんご}の{勉強|べんきょう}が{楽|たの}しくなりますか。", vi: "Dùng ứng dụng nào thì việc học tiếng Nhật trở nên vui hơn?" },
+          { id: "32A_5", ch: 32, sec: "32A", ja: "{毎日|まいにち}とても{疲|つか}れているんですが、どうしたらいいですか。", vi: "Ngày nào tôi cũng rất mệt, tôi nên làm thế nào? (Gợi ý: Trả lời dùng ～たらいいんじゃない（ですか） / ～たら どう（ですか）)" },
+          { id: "32A_6", ch: 32, sec: "32A", ja: "{日本語|にほんご}の{漢字|かんじ}が{全然|ぜんぜん}{覚|おぼ}えられないんです。どうすればいいですか。", vi: "Tôi hoàn toàn không nhớ nổi chữ Hán tiếng Nhật. Tôi nên làm thế nào? (Gợi ý: Trả lời dùng ～たらいいんじゃない（ですか） / ～たら どう（ですか）)" },
+          { id: "32A_7", ch: 32, sec: "32A", ja: "テストの{点数|てんすう}が{悪|わる}かったんですが、{次|つぎ}はどうすればいいですか。", vi: "Điểm kiểm tra của tôi thấp, lần sau tôi nên làm thế nào? (Gợi ý: Trả lời dùng ～たらいいんじゃない（ですか） / ～たら どう（ですか）)" },
+          { id: "32A_8", ch: 32, sec: "32A", ja: "{太|ふと}ってきたんですが、{何|なに}かいい{方法|ほうほう}がありますか。", vi: "Tôi đang béo lên, có cách nào hay không? (Gợi ý: Trả lời dùng ～たらいいんじゃない（ですか） / ～たら どう（ですか）)" },
+          { id: "32A_9", ch: 32, sec: "32A", ja: "どんな{音楽|おんがく}を{聞|き}くと、{気分|きぶん}がよくなりますか。", vi: "Nghe loại nhạc nào thì tâm trạng trở nên tốt hơn?" },
+          { id: "32A_10", ch: 32, sec: "32A", ja: "たくさん{食|た}べると、どうなりますか。", vi: "Ăn nhiều thì sẽ thế nào?" },
+          // --- 32B ---
+          { id: "32B_1", ch: 32, sec: "32B", ja: "{授業|じゅぎょう}を{休|やす}む{場合|ばあい}は、だれに{連絡|れんらく}すればいいですか。", vi: "Trường hợp nghỉ học thì nên liên lạc với ai?" },
+          { id: "32B_2", ch: 32, sec: "32B", ja: "{先生|せんせい}が{来|こ}ない{場合|ばあい}は、{授業|じゅぎょう}はどうなりますか。", vi: "Trường hợp thầy/cô không đến thì buổi học sẽ thế nào?" },
+          { id: "32B_3", ch: 32, sec: "32B", ja: "{試験|しけん}に{遅|おく}れた{場合|ばあい}は、{受|う}けられますか。", vi: "Trường hợp đến muộn giờ thi thì có được thi không?" },
+          { id: "32B_4", ch: 32, sec: "32B", ja: "{台風|たいふう}の{場合|ばあい}は、{学校|がっこう}は{休|やす}みになりますか。", vi: "Trường hợp có bão thì trường có được nghỉ không?" },
+          { id: "32B_5", ch: 32, sec: "32B", ja: "{宿題|しゅくだい}を{忘|わす}れた{場合|ばあい}、{先生|せんせい}に{何|なに}と{言|い}いますか。", vi: "Trường hợp quên làm bài tập, bạn sẽ nói gì với thầy/cô?" },
+          { id: "32B_6", ch: 32, sec: "32B", ja: "{交通事故|こうつうじこ}を{見|み}た{場合|ばあい}は、どうしたほうがいいですか。", vi: "Trường hợp nhìn thấy tai nạn giao thông thì nên làm gì?" },
+          { id: "32B_7", ch: 32, sec: "32B", ja: "{料理|りょうり}はいつも、レシピのとおりに{作|つく}りますか。", vi: "Bạn có luôn nấu ăn đúng theo công thức không?" },
+          { id: "32B_8", ch: 32, sec: "32B", ja: "はじめての{旅行|りょこう}では、{予定|よてい}どおりにやりましたか。", vi: "Trong chuyến du lịch đầu tiên, bạn có làm đúng theo kế hoạch không?" },
+          { id: "32B_9", ch: 32, sec: "32B", ja: "{地図|ちず}のとおりに{行|い}ったのに、{場所|ばしょ}が{分|わ}からなかったことがありますか。", vi: "Bạn đã từng đi đúng theo bản đồ mà vẫn không tìm ra chỗ chưa?" },
+          { id: "32B_10", ch: 32, sec: "32B", ja: "{夢|ゆめ}を{実現|じつげん}するのに、{今|いま}{何|なに}をしていますか。", vi: "Để thực hiện ước mơ, bây giờ bạn đang làm gì?" },
+          // --- 32C ---
+          { id: "32C_1", ch: 32, sec: "32C", ja: "どうして{日本語|にほんご}を{勉強|べんきょう}しましたか。", vi: "Tại sao bạn học tiếng Nhật? (Gợi ý: Trả lời dùng ために)" },
+          { id: "32C_2", ch: 32, sec: "32C", ja: "{日本語|にほんご}が{上手|じょうず}になるために、{毎日|まいにち}{何|なに}をしていますか。", vi: "Để giỏi tiếng Nhật, mỗi ngày bạn đang làm gì?" },
+          { id: "32C_3", ch: 32, sec: "32C", ja: "{健康|けんこう}のために、{何|なに}かしていることはありますか。", vi: "Vì sức khỏe, bạn có đang làm gì không?" },
+          { id: "32C_4", ch: 32, sec: "32C", ja: "{将来|しょうらい}の{夢|ゆめ}をかなえるために、{今|いま}{何|なに}をがんばっていますか。", vi: "Để thực hiện ước mơ tương lai, bây giờ bạn đang cố gắng điều gì?" },
+          { id: "32C_5", ch: 32, sec: "32C", ja: "{生活|せいかつ}をよくするために、{何|なに}を{変|か}えたいですか。", vi: "Để cuộc sống tốt hơn, bạn muốn thay đổi điều gì?" },
+          { id: "32C_6", ch: 32, sec: "32C", ja: "{風邪|かぜ}をひかないように、{気|き}をつけていることはありますか。", vi: "Bạn có chú ý điều gì để không bị cảm không?" },
+          { id: "32C_7", ch: 32, sec: "32C", ja: "{毎朝|まいあさ}{遅|おく}れないように、{何時|いつ}に{起|お}きていますか。", vi: "Để sáng nào cũng không bị muộn, bạn dậy lúc mấy giờ?" },
+          { id: "32C_8", ch: 32, sec: "32C", ja: "{夜|よる}、よく{眠|ねむ}れるように、{寝|ね}る{前|まえ}に{何|なに}をしていますか。", vi: "Để ban đêm ngủ ngon, trước khi ngủ bạn làm gì?" },
+          { id: "32C_9", ch: 32, sec: "32C", ja: "{母|はは}を{心配|しんぱい}させないように、{何|なに}か{気|き}をつけていますか。", vi: "Bạn có chú ý điều gì để mẹ không phải lo lắng không?" },
+          { id: "32C_10", ch: 32, sec: "32C", ja: "{電車|でんしゃ}やバスに{物|もの}を{忘|わす}れないように、どうしたらいいですか。", vi: "Làm thế nào để không để quên đồ trên tàu điện hay xe buýt?" },
+          // ===== CHƯƠNG 33 =====
+          // --- 33A ---
+          { id: "33A_1", ch: 33, sec: "33A", ja: "{今朝|けさ}はもう{朝|あさ}ごはんを{召|め}し{上|あ}がりましたか。お{飲|の}み{物|もの}は{何|なに}を{召|め}し{上|あ}がりましたか。", vi: "(Tôn kính ngữ) Sáng nay anh/chị đã dùng bữa sáng chưa? Anh/chị đã uống gì?" },
+          { id: "33A_2", ch: 33, sec: "33A", ja: "{辛|から}い{料理|りょうり}は{召|め}し{上|あ}がれますか。", vi: "(Tôn kính ngữ) Anh/chị có ăn được đồ cay không?" },
+          { id: "33A_3", ch: 33, sec: "33A", ja: "{今日|きょう}は{何時|なんじ}ごろ{学校|がっこう}/{会社|かいしゃ}にいらっしゃいますか。", vi: "(Tôn kính ngữ) Hôm nay khoảng mấy giờ anh/chị đến trường / công ty?" },
+          { id: "33A_4", ch: 33, sec: "33A", ja: "{日本|にほん}にいらっしゃる{予定|よてい}ですか。", vi: "(Tôn kính ngữ) Anh/chị có dự định đến Nhật không?" },
+          { id: "33A_5", ch: 33, sec: "33A", ja: "{週末|しゅうまつ}はどんなことをなさいますか。", vi: "(Tôn kính ngữ) Cuối tuần anh/chị làm những gì?" },
+          { id: "33A_6", ch: 33, sec: "33A", ja: "「Dũng Mori アプリ」をご{存|ぞん}じですか。", vi: "(Tôn kính ngữ) Anh/chị có biết \"app Dũng Mori\" không?" },
+          { id: "33A_7", ch: 33, sec: "33A", ja: "{今週|こんしゅう}の{週末|しゅうまつ}、{誰|だれ}かにお{会|あ}いになる{予定|よてい}ですか。", vi: "(Tôn kính ngữ) Cuối tuần này anh/chị có dự định gặp ai không?" },
+          { id: "33A_8", ch: 33, sec: "33A", ja: "{本|ほん}はよく{読|よ}まれますか。どんな{本|ほん}を{読|よ}まれますか。", vi: "(Tôn kính ngữ) Anh/chị có hay đọc sách không? Anh/chị đọc loại sách gì?" },
+          { id: "33A_9", ch: 33, sec: "33A", ja: "{毎日|まいにち}{何時|なんじ}ごろ{家|いえ}に{帰|かえ}られますか。", vi: "(Tôn kính ngữ) Mỗi ngày anh/chị về nhà lúc khoảng mấy giờ?" },
+          { id: "33A_10", ch: 33, sec: "33A", ja: "{最近|さいきん}、{何|なに}か{新|あたら}しい{趣味|しゅみ}を{始|はじ}められましたか。", vi: "(Tôn kính ngữ) Gần đây anh/chị có bắt đầu sở thích mới nào không?" },
+          // --- 33B ---
+          { id: "33B_1", ch: 33, sec: "33B", ja: "{今朝|けさ}はもう{朝|あさ}ごはんを{召|め}し{上|あ}がりましたか。お{飲|の}み{物|もの}は{何|なに}を{召|め}し{上|あ}がりましたか。", vi: "(Tôn kính ngữ) Sáng nay anh/chị đã dùng bữa sáng chưa? Anh/chị đã uống gì?" },
+          { id: "33B_2", ch: 33, sec: "33B", ja: "{辛|から}い{料理|りょうり}は{召|め}し{上|あ}がれますか。", vi: "(Tôn kính ngữ) Anh/chị có ăn được đồ cay không?" },
+          { id: "33B_3", ch: 33, sec: "33B", ja: "{今日|きょう}は{何時|なんじ}ごろ{学校|がっこう}/{会社|かいしゃ}にいらっしゃいますか。", vi: "(Tôn kính ngữ) Hôm nay khoảng mấy giờ anh/chị đến trường / công ty?" },
+          { id: "33B_4", ch: 33, sec: "33B", ja: "{来週|らいしゅう}のパーティーにいらっしゃる{予定|よてい}ですか。", vi: "(Tôn kính ngữ) Anh/chị có dự định đến bữa tiệc tuần sau không?" },
+          { id: "33B_5", ch: 33, sec: "33B", ja: "{週末|しゅうまつ}はどんなことをなさいますか。", vi: "(Tôn kính ngữ) Cuối tuần anh/chị làm những gì?" },
+          { id: "33B_6", ch: 33, sec: "33B", ja: "「Dũng Mori アプリ」をご{存|ぞん}じですか。", vi: "(Tôn kính ngữ) Anh/chị có biết \"app Dũng Mori\" không?" },
+          { id: "33B_7", ch: 33, sec: "33B", ja: "{今週|こんしゅう}の{週末|しゅうまつ}、{誰|だれ}かにお{会|あ}いになる{予定|よてい}ですか。", vi: "(Tôn kính ngữ) Cuối tuần này anh/chị có dự định gặp ai không?" },
+          { id: "33B_8", ch: 33, sec: "33B", ja: "{何|なに}か{質問|しつもん}したいですか。", vi: "Bạn có muốn hỏi gì không? (Gợi ý: Trả lời dùng khiêm nhường ngữ đặc biệt)" },
+          { id: "33B_9", ch: 33, sec: "33B", ja: "どこに{住|す}んでいるんですか。", vi: "Bạn đang sống ở đâu vậy? (Gợi ý: Trả lời dùng khiêm nhường ngữ đặc biệt)" },
+          { id: "33B_10", ch: 33, sec: "33B", ja: "お{仕事|しごと}は{何|なに}をしているんですか。", vi: "Công việc của bạn là gì vậy? (Gợi ý: Trả lời dùng khiêm nhường ngữ đặc biệt)" },
         ];
 
         // ─── CẤU TRÚC CHƯƠNG / SECTION ───────────────────────────────────────────
@@ -521,6 +1045,58 @@
           12: ['12A','12B','12C'],
           13: ['13A','13B'],
           14: ['14A','14B'],
+          15: ['15A','15B'],
+          16: ['16A','16B'],
+          17: ['17A','17B'],
+          18: ['18A','18B'],
+          19: ['19A','19B'],
+          20: ['20A','20B','20C'],
+          21: ['21A','21B'],
+          22: ['22A','22B'],
+          23: ['23A','23B','23C'],
+          24: ['24A','24B'],
+          25: ['25A','25B','25C'],
+          26: ['26A','26B'],
+          27: ['27A','27B','27C'],
+          28: ['28A','28B'],
+          29: ['29A','29B'],
+          30: ['30A','30B','30C'],
+          31: ['31A','31B'],
+          32: ['32A','32B','32C'],
+          33: ['33A','33B'],
+        };
+
+        // ─── CHIA CẤP ĐỘ N5 / N4 ────────────────────────────────────────────────
+        // Chương 1–14 thuộc N5, chương 15–33 thuộc N4.
+        const LEVELS = {
+          N5: { label: 'N5', range: 'Chương 1–14',  chapters: Object.keys(CHAPTER_STRUCTURE).map(Number).filter(c => c <= 14) },
+          N4: { label: 'N4', range: 'Chương 15–33', chapters: Object.keys(CHAPTER_STRUCTURE).map(Number).filter(c => c >= 15) },
+        };
+        const levelOfCh = ch => (ch <= 14 ? 'N5' : 'N4');
+        const levelOfSec = sec => levelOfCh(parseInt(sec, 10));
+        const levelSections = lv => LEVELS[lv].chapters.flatMap(c => CHAPTER_STRUCTURE[c]);
+        const levelQuestions = lv => KAIWA_DATA.filter(q => levelOfCh(q.ch) === lv);
+
+        // Màu riêng cho từng phần: N5 = tím chàm, N4 = xanh ngọc.
+        const THEME = {
+          N5: {
+            tabOn: 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-200',
+            tabOff: 'bg-white text-indigo-700 border-indigo-200 hover:bg-indigo-50',
+            banner: 'bg-indigo-50 border-indigo-200 text-indigo-800',
+            chAll: 'bg-indigo-600 text-white', chPartial: 'bg-indigo-100 text-indigo-800', chAllSub: 'text-indigo-200',
+            secOn: 'bg-indigo-500 text-white shadow-sm', secOnSub: 'text-indigo-200',
+            btn: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+            badge: 'bg-indigo-100 text-indigo-800',
+          },
+          N4: {
+            tabOn: 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-200',
+            tabOff: 'bg-white text-emerald-700 border-emerald-200 hover:bg-emerald-50',
+            banner: 'bg-emerald-50 border-emerald-200 text-emerald-800',
+            chAll: 'bg-emerald-600 text-white', chPartial: 'bg-emerald-100 text-emerald-800', chAllSub: 'text-emerald-200',
+            secOn: 'bg-emerald-500 text-white shadow-sm', secOnSub: 'text-emerald-200',
+            btn: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+            badge: 'bg-emerald-100 text-emerald-800',
+          },
         };
 
         function App() {
@@ -537,6 +1113,7 @@
           const [displayName, setDisplayName] = useState('');
           const [ttsName, setTtsName] = useState('');
           const [limitCount, setLimitCount] = useState(0); // 0 = tất cả
+          const [activeLevel, setActiveLevel] = useState('N5'); // tab đang xem: N5 / N4
 
           // ── Ghi âm + nhận diện giọng nói ──
           const [micEnabled, setMicEnabled] = useState(true);   // bật khu vực ghi âm khi luyện
@@ -585,7 +1162,7 @@
             let prev;
             do {
               prev = s;
-              s = s.replace(/[\/／]\s*(\{[^{}]*\}|[ぁ-んァ-ヶーゝゞ゛゜]+)/u, '');
+              s = s.replace(/[\/／]\s*(お\{[^{}]*\}さん|\{[^{}]*\}|[ぁ-んァ-ヶーゝゞ゛゜]+)/u, '');
             } while (s !== prev);
             return s;
           };
@@ -719,6 +1296,20 @@
           };
 
           const selectAll = () => setSelectedSections(new Set(allSections));
+          const selectLevel = lv => setSelectedSections(prev => { const next = new Set(prev); levelSections(lv).forEach(s => next.add(s)); return next; });
+          const deselectLevel = lv => setSelectedSections(prev => { const next = new Set(prev); levelSections(lv).forEach(s => next.delete(s)); return next; });
+          const countSelectedIn = lv => KAIWA_DATA.filter(q => levelOfCh(q.ch) === lv && selectedSections.has(q.sec)).length;
+
+          // Trộn ngẫu nhiên một tập câu rồi bắt đầu luyện luôn.
+          const startRandom = (pool, secs) => {
+            let shuffled = [...pool].sort(() => 0.5 - Math.random());
+            if (limitCount > 0) shuffled = shuffled.slice(0, limitCount);
+            setSelectedSections(new Set(secs));
+            setAvailableQuestions(shuffled);
+            setStats({ good: 0, ok: 0, bad: 0, total: 0 });
+            setAppState('practice');
+            loadQuestion(shuffled[0]);
+          };
           const deselectAll = () => setSelectedSections(new Set());
 
           const chapterState = ch => {
@@ -761,8 +1352,12 @@
           const renderHome = () => (
             <div className="max-w-md mx-auto bg-white rounded-2xl shadow-xl overflow-hidden animate-fade-in mt-4 sm:mt-10 mb-10">
               <div className="bg-gradient-to-r from-indigo-600 to-purple-600 p-6 text-white text-center">
-                <h1 className="text-2xl font-bold">🎙️ Luyện Phản Xạ Kaiwa N5</h1>
-                <p className="opacity-90 mt-1 text-sm">Furigana • Giọng AI • {KAIWA_DATA.length} câu • Chương 1–14</p>
+                <h1 className="text-2xl font-bold">🎙️ Luyện Phản Xạ Kaiwa N5 · N4</h1>
+                <p className="opacity-90 mt-1 text-sm">Furigana • Giọng AI • {KAIWA_DATA.length} câu • Chương 1–33</p>
+                <div className="flex justify-center gap-2 mt-3 text-xs font-semibold">
+                  <span className="bg-white/20 rounded-full px-3 py-1">N5: {levelQuestions('N5').length} câu</span>
+                  <span className="bg-white/20 rounded-full px-3 py-1">N4: {levelQuestions('N4').length} câu</span>
+                </div>
               </div>
               <div className="p-5 space-y-5">
 
@@ -782,31 +1377,55 @@
                   </div>
                 </div>
 
-                {/* Section selector */}
+                {/* Section selector — chia 2 phần N5 / N4 */}
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <h3 className="font-bold text-gray-700">📚 Chọn chương / section:</h3>
+                    <h3 className="font-bold text-gray-700">📚 Chọn phần / chương / section:</h3>
                     <span className="text-xs text-indigo-600 font-semibold bg-indigo-50 px-2 py-1 rounded-lg">{countSelected} câu</span>
                   </div>
-                  <div className="flex gap-2 mb-3">
-                    <button onClick={selectAll} className="text-xs px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 font-semibold border border-indigo-200">Chọn tất cả</button>
-                    <button onClick={deselectAll} className="text-xs px-3 py-1.5 rounded-lg bg-gray-100 text-gray-600 font-semibold">Bỏ chọn</button>
+
+                  {/* Tab N5 / N4 */}
+                  <div className="grid grid-cols-2 gap-2 mb-3">
+                    {Object.keys(LEVELS).map(lv => {
+                      const on = activeLevel === lv;
+                      const sel = countSelectedIn(lv);
+                      return (
+                        <button key={lv} onClick={() => setActiveLevel(lv)}
+                          className={`rounded-xl border-2 px-3 py-2.5 text-left transition-all ${on ? THEME[lv].tabOn : THEME[lv].tabOff}`}>
+                          <span className="block text-lg font-black leading-tight">Phần {lv}</span>
+                          <span className={`block text-[11px] ${on ? 'opacity-90' : 'opacity-70'}`}>{LEVELS[lv].range} • {levelQuestions(lv).length} câu</span>
+                          <span className={`block text-[11px] font-semibold mt-0.5 ${on ? '' : 'opacity-80'}`}>{sel > 0 ? `✓ Đã chọn ${sel} câu` : 'Chưa chọn'}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className={`rounded-xl border px-3 py-2 mb-3 text-xs ${THEME[activeLevel].banner}`}>
+                    Đang xem <strong>Phần {activeLevel}</strong> ({LEVELS[activeLevel].range}). Có thể chọn section ở cả 2 phần để luyện trộn.
+                  </div>
+
+                  <div className="flex gap-2 mb-3 flex-wrap">
+                    <button onClick={() => selectLevel(activeLevel)} className={`text-xs px-3 py-1.5 rounded-lg font-semibold border ${THEME[activeLevel].btn}`}>Chọn hết {activeLevel}</button>
+                    <button onClick={() => deselectLevel(activeLevel)} className="text-xs px-3 py-1.5 rounded-lg bg-gray-100 text-gray-600 font-semibold">Bỏ chọn {activeLevel}</button>
+                    <button onClick={deselectAll} className="text-xs px-3 py-1.5 rounded-lg bg-gray-100 text-gray-500 font-semibold ml-auto">Bỏ chọn tất cả</button>
                   </div>
 
                   <div className="space-y-2">
-                    {Object.entries(CHAPTER_STRUCTURE).map(([ch, secs]) => {
-                      const state = chapterState(parseInt(ch));
+                    {LEVELS[activeLevel].chapters.map(chNum => {
+                      const secs = CHAPTER_STRUCTURE[chNum];
+                      const state = chapterState(chNum);
+                      const T = THEME[activeLevel];
                       return (
-                        <div key={ch} className="border border-slate-200 rounded-xl overflow-hidden">
+                        <div key={chNum} className="border border-slate-200 rounded-xl overflow-hidden">
                           {/* Chapter header */}
-                          <button onClick={() => toggleChapter(parseInt(ch))}
+                          <button onClick={() => toggleChapter(chNum)}
                             className={`w-full flex items-center justify-between px-4 py-2.5 text-sm font-bold transition-colors ${
-                              state === 'all' ? 'bg-indigo-600 text-white' :
-                              state === 'partial' ? 'bg-indigo-100 text-indigo-800' :
+                              state === 'all' ? T.chAll :
+                              state === 'partial' ? T.chPartial :
                               'bg-slate-50 text-slate-500 hover:bg-slate-100'}`}>
-                            <span>Chương {ch}</span>
-                            <span className={`text-xs font-normal ${state === 'all' ? 'text-indigo-200' : 'text-slate-400'}`}>
-                              {KAIWA_DATA.filter(q => q.ch === parseInt(ch) && selectedSections.has(q.sec)).length} / {KAIWA_DATA.filter(q => q.ch === parseInt(ch)).length} câu
+                            <span>Chương {chNum}</span>
+                            <span className={`text-xs font-normal ${state === 'all' ? T.chAllSub : 'text-slate-400'}`}>
+                              {KAIWA_DATA.filter(q => q.ch === chNum && selectedSections.has(q.sec)).length} / {KAIWA_DATA.filter(q => q.ch === chNum).length} câu
                             </span>
                           </button>
                           {/* Section buttons */}
@@ -817,8 +1436,8 @@
                               return (
                                 <button key={sec} onClick={() => toggleSection(sec)}
                                   className={`flex-1 min-w-[3.5rem] py-1.5 rounded-lg text-xs font-bold transition-all ${
-                                    on ? 'bg-indigo-500 text-white shadow-sm' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}>
-                                  {sec}<span className={`block text-[10px] font-normal ${on ? 'text-indigo-200' : 'text-slate-400'}`}>{cnt} câu</span>
+                                    on ? T.secOn : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}>
+                                  {sec}<span className={`block text-[10px] font-normal ${on ? T.secOnSub : 'text-slate-400'}`}>{cnt} câu</span>
                                 </button>
                               );
                             })}
@@ -894,17 +1513,13 @@
                     disabled={countSelected === 0}>
                     ▶️ BẮT ĐẦU ({limitCount === 0 ? countSelected : Math.min(limitCount, countSelected)} câu)
                   </button>
-                  <button onClick={() => {
-                      let shuffled = [...KAIWA_DATA].sort(() => 0.5 - Math.random());
-                      if (limitCount > 0) shuffled = shuffled.slice(0, limitCount);
-                      selectAll();
-                      setAvailableQuestions(shuffled);
-                      setStats({ good: 0, ok: 0, bad: 0, total: 0 });
-                      setAppState('practice');
-                      loadQuestion(shuffled[0]);
-                    }}
-                    className="w-full bg-white text-indigo-600 border-2 border-indigo-100 font-bold py-3.5 rounded-xl active:scale-95 text-base">
-                    🔀 NGẪU NHIÊN TẤT CẢ CHƯƠNG ({limitCount === 0 ? KAIWA_DATA.length : Math.min(limitCount, KAIWA_DATA.length)} câu)
+                  <button onClick={() => startRandom(levelQuestions(activeLevel), levelSections(activeLevel))}
+                    className={`w-full font-bold py-3.5 rounded-xl active:scale-95 text-base border-2 ${activeLevel === 'N4' ? 'bg-white text-emerald-600 border-emerald-100' : 'bg-white text-indigo-600 border-indigo-100'}`}>
+                    🔀 NGẪU NHIÊN TOÀN BỘ {activeLevel} ({limitCount === 0 ? levelQuestions(activeLevel).length : Math.min(limitCount, levelQuestions(activeLevel).length)} câu)
+                  </button>
+                  <button onClick={() => startRandom(KAIWA_DATA, allSections)}
+                    className="w-full bg-white text-slate-500 border border-slate-200 font-semibold py-2.5 rounded-xl active:scale-95 text-sm">
+                    🔀 Trộn cả N5 + N4 ({limitCount === 0 ? KAIWA_DATA.length : Math.min(limitCount, KAIWA_DATA.length)} câu)
                   </button>
                 </div>
 
@@ -923,7 +1538,7 @@
               <div className="max-w-md mx-auto bg-slate-50 min-h-[100dvh] sm:min-h-[600px] sm:rounded-2xl sm:shadow-xl sm:mt-10 flex flex-col overflow-hidden">
                 <div className="bg-white px-4 py-3 flex justify-between items-center shadow-sm">
                   <div className="text-sm font-bold text-slate-500">Câu <span className="text-indigo-600">{stats.total + 1}</span>/{total}</div>
-                  <div className="bg-indigo-100 text-indigo-800 text-xs font-bold px-3 py-1 rounded-full">{activeQuestion.sec}</div>
+                  <div className={`text-xs font-bold px-3 py-1 rounded-full ${THEME[levelOfSec(activeQuestion.sec)].badge}`}>{levelOfSec(activeQuestion.sec)} · {activeQuestion.sec}</div>
                   <button onClick={() => { window.speechSynthesis.cancel(); clearRecording(); setAppState('home'); }} className="text-slate-400 text-sm font-medium">Thoát</button>
                 </div>
                 <div className="h-1 bg-slate-100"><div className="h-full bg-indigo-400 transition-all" style={{width: pct+'%'}}></div></div>
