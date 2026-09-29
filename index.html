@@ -1101,7 +1101,7 @@
 
         function App() {
           const [appState, setAppState] = useState('home');
-          const [selectedSections, setSelectedSections] = useState(new Set(['1A','1B','1C']));
+          const [selectedSections, setSelectedSections] = useState(new Set(['15A','15B']));
           const [activeQuestion, setActiveQuestion] = useState(null);
           const [showText, setShowText] = useState(false);
           const [showHint, setShowHint] = useState(false);
@@ -1113,7 +1113,7 @@
           const [displayName, setDisplayName] = useState('');
           const [ttsName, setTtsName] = useState('');
           const [limitCount, setLimitCount] = useState(0); // 0 = tất cả
-          const [activeLevel, setActiveLevel] = useState('N5'); // tab đang xem: N5 / N4
+          const [activeLevel, setActiveLevel] = useState('N4'); // tab đang xem: N5 / N4
 
           // ── Ghi âm + nhận diện giọng nói ──
           const [micEnabled, setMicEnabled] = useState(true);   // bật khu vực ghi âm khi luyện
